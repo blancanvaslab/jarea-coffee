@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-12-08",
+  "links": {"whatsapp":"https://wa.me/6285860555764", "instagram":"https://www.instagram.com/jareacoffee.id/", "linktree":"https://linktr.ee/tanyajarea", "shopee":"https://shopee.co.id/jareacoffeeindonesia", "wedding":"https://drive.google.com/file/d/1RgugB0R9gUAf7NDWD-KCpVxzoNAf8pOe/view?usp=share_link"},
+  "products": [
+    {"slug":"arabika-java-preanger", "name":"Arabika Java Preanger", "category":"Roasted bean", "weight":"200 gr", "color":"pink", "label":"ARABIKA", "description":"Kopi arabika Java Preanger untuk menemani ritual seduh di rumah.", "marketplace":null},
+    {"slug":"house-blend-java-preanger", "name":"House Blend Java Preanger", "category":"Roasted bean", "weight":"200 gr", "color":"yellow", "label":"HOUSE BLEND", "description":"Pilihan house blend dari katalog Jarea Coffee Roasters.", "marketplace":null},
+    {"slug":"robusta-java-preanger", "name":"Robusta Java Preanger", "category":"Roasted bean", "weight":"200 gr", "color":"pink", "label":"ROBUSTA", "description":"Pilihan robusta Java Preanger untuk seduhan sehari-hari.", "marketplace":null},
+    {"slug":"green-bean", "name":"Green Bean", "category":"Green bean", "weight":null, "color":"red", "label":"GREEN BEAN", "description":"Cari biji kopi untuk disangrai? Tanyakan pilihan green bean yang tersedia kepada admin Jarea.", "marketplace":null}
+  ],
+  "menu": [
+    {"id":"nyalse", "name":"Kopi Susu Nyalse", "category":"Kopi susu", "description":"Kopi susu Jarea. Konfirmasi pilihan sajian dan ketersediaannya melalui admin.", "price":null, "demo":false},
+    {"id":"demo-kopi-hitam", "name":"Kopi hitam — contoh", "category":"Contoh menu", "description":"Data demo untuk meninjau pencarian dan detail menu. Bukan menu resmi Jarea.", "price":null, "demo":true}
+  ],
+  "branches":[
+    {"id":"logam", "name":"Logam", "address":"Jl. Logam No. 38A, Kujangsari, Bandung Kidul, Kota Bandung", "destination":"Jarea Coffee Roasters, Jalan Logam No.38A, Kujangsari, Bandung", "source":"https://www.waze.com/id/live-map/directions/id/jawa-barat/jarea-coffee-roasters?to=place.ChIJFyc2mznnaC4RaGwTiQ0PZms", "delivery":{"GoFood":"https://gofood.link/a/yjGuFFN", "ShopeeFood":"https://shopee.co.id/universal-link/now-food/shop/21266276?deep_and_deferred=1&shareChannel=whatsapp"}},
+    {"id":"talaga", "name":"Talaga Bodas", "address":null, "destination":null, "delivery":{"GoFood":"https://gofood.link/a/MuArrR7", "ShopeeFood":"https://shopee.co.id/universal-link/now-food/shop/21701170?deep_and_deferred=1&shareChannel=whatsapp"}}
+  ],
+  "landmarks":[
+    {"id":"me","name":"Lokasi saya","origin":null},
+    {"id":"alun","name":"Alun-alun Bandung","origin":"Alun-alun Bandung, Jalan Asia Afrika, Bandung"},
+    {"id":"dago","name":"Taman Cikapayang Dago","origin":"Taman Cikapayang Dago, Jalan Ir. H. Juanda No.79, Bandung"}
+  ],
+  "articles":[
+    {"slug":"memilih-beans-untuk-di-rumah", "title":"Mulai ritual ngopi dari rumah", "category":"Panduan beans", "summary":"Tiga hal yang bisa kamu siapkan sebelum memilih kopi untuk diseduh sendiri.", "date":"2026-12-08", "demo":true,
+     "sections":[["Mulai dari alat seduh","Catat alat yang kamu gunakan di rumah. Saat bertanya kepada penjual kopi, sebutkan alat tersebut agar percakapan tentang pilihan biji dan bentuk gilingan lebih terarah."],["Tanyakan informasi produknya","Cek berat kemasan, bentuk biji atau bubuk, dan informasi yang tercantum pada produk. Jangan menebak profil rasa hanya dari desain kemasannya. Detail yang belum tercantum bisa ditanyakan kepada admin."],["Pilih sesuai kebiasaanmu","Pertimbangkan seberapa sering kamu menyeduh. Mulai dengan jumlah yang sesuai kebutuhanmu, lalu catat kopi mana yang paling kamu nikmati. Jelajahi katalog Jarea untuk melihat pilihan yang bisa ditanyakan lebih lanjut."]]},
+    {"slug":"merencanakan-coffee-wedding", "title":"Ada kopi di hari bahagia", "category":"Coffee Wedding", "summary":"Catatan kecil untuk memulai konsultasi kopi di acara pernikahan.", "date":"2026-12-08", "demo":true,
+     "sections":[["Siapkan gambaran acara","Tuliskan tanggal, lokasi, dan perkiraan tamu sebelum berkonsultasi. Informasi ini membantu admin memahami kebutuhan acara; bukan konfirmasi bahwa layanan atau tanggal sudah tersedia."],["Bicarakan kebutuhan bersama","Tanyakan pilihan minuman, layanan, biaya, dan ketentuan langsung kepada admin. Gunakan penawaran resmi sebagai rujukan dan minta konfirmasi terbaru sebelum membuat keputusan."],["Simpan hasil konsultasi","Pastikan ruang lingkup yang disepakati tercatat dengan jelas. Halaman Coffee Wedding menyediakan tautan penawaran dan WhatsApp untuk memulai percakapan."]]}
+  ]
+}

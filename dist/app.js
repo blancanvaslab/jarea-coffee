@@ -1,23 +1,18 @@
-const branches = {
-  logam: {name:'Cabang Logam',gofood:'https://gofood.link/a/yjGuFFN',shopee:'21266276'},
-  talaga: {name:'Cabang Talaga Bodas',gofood:'https://gofood.link/a/MuArrR7',shopee:'21701170'}
-};
-const tabs = [...document.querySelectorAll('[data-branch]')];
-function selectBranch(tab){
-  const branch = branches[tab.dataset.branch];
-  tabs.forEach(item=>{item.setAttribute('aria-selected',String(item===tab));item.tabIndex=item===tab?0:-1;});
-  document.querySelector('#branch-name').textContent=branch.name;
-  document.querySelector('#branch-panel').setAttribute('aria-labelledby',tab.id);
-  document.querySelector('#gofood').href=branch.gofood;
-  document.querySelector('#shopeefood').href='https://shopee.co.id/universal-link/now-food/shop/'+branch.shopee+'?deep_and_deferred=1&shareChannel=whatsapp';
-}
-tabs.forEach((tab,index)=>{
- tab.addEventListener('click',()=>selectBranch(tab));
- tab.addEventListener('keydown',event=>{
-  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-  event.preventDefault();
-  const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
-  selectBranch(tabs[next]);tabs[next].focus();
- });
-});
-document.querySelector('#year').textContent=new Date().getFullYear();
+'use strict';
+const toggle=document.querySelector('.nav-toggle');
+toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));document.querySelector('#navigation').classList.toggle('open',open)});
+const search=document.querySelector('#search'),category=document.querySelector('#category');
+function filter(){const q=search.value.trim().toLocaleLowerCase('id');let count=0;document.querySelectorAll('.filter-item').forEach(item=>{item.hidden=!(item.dataset.name.includes(q)&&(category.value==='all'||item.dataset.category===category.value));if(!item.hidden)count++});document.querySelector('#result-count').textContent=`${count} pilihan ditampilkan`;document.querySelector('.empty').hidden=count!==0}
+if(search){search.addEventListener('input',filter);category.addEventListener('change',filter);filter()}
+const visual=document.querySelector('.story-illustration');
+if(visual&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const symbols={roast:'◉',cafe:'☕',choice:'✳'};const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){visual.dataset.scene=e.target.dataset.scene;visual.querySelector('.story-symbol').textContent=symbols[e.target.dataset.scene]}}),{rootMargin:'-20% 0px -35% 0px'});document.querySelectorAll('.story-steps article').forEach(a=>observer.observe(a))}
+const external=(href,text)=>{const a=document.createElement('a');a.href=href;a.textContent=text+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.className='button';return a};
+const text=(tag,content)=>{const el=document.createElement(tag);el.textContent=content;return el};
+if(document.querySelector('#menu-dialog,#route-branch,#delivery-branch'))fetch('/data.json').then(r=>{if(!r.ok)throw new Error('data');return r.json()}).then(data=>{
+ const dialog=document.querySelector('#menu-dialog');let trigger;
+ if(dialog){document.querySelectorAll('[data-menu]').forEach(button=>button.addEventListener('click',()=>{const m=data.menu.find(m=>m.id===button.dataset.menu);trigger=button;document.querySelector('#dialog-title').textContent=m.name;document.querySelector('#dialog-description').textContent=m.description;document.querySelector('#dialog-label').textContent=m.demo?'DEMO · BUKAN MENU RESMI':m.category;dialog.showModal()}));dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>trigger?.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}})}
+ const origin=document.querySelector('#origin'),destination=document.querySelector('#route-branch');
+ function route(){const l=data.landmarks.find(x=>x.id===origin.value),b=data.branches.find(x=>x.id===destination.value),panel=document.querySelector('#route-summary');panel.replaceChildren(text('p',`${l.name} → Jarea ${b.name}`),text('h3',`Cabang ${b.name}`),text('p',b.address||'Alamat lengkap belum terverifikasi. Tanyakan titik lokasi kepada admin.'),text('p','Jam buka: konfirmasi ke admin sebelum berkunjung.'));if(b.destination){const url=new URL('https://www.google.com/maps/dir/');url.searchParams.set('api','1');url.searchParams.set('destination',b.destination);if(l.origin)url.searchParams.set('origin',l.origin);panel.append(external(url.href,'Buka rute di Google Maps'))}else{panel.append(external(data.links.whatsapp+'?text='+encodeURIComponent('Halo Jarea, boleh minta titik lokasi cabang Talaga Bodas?'),'Tanya lokasi ke admin'))}document.querySelectorAll('[data-origin]').forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.origin===l.id)));document.querySelector('#route-line').setAttribute('d',l.id==='dago'?'M160 110 Q350 40 400 190':l.id==='alun'?'M180 240 Q280 300 400 190':'');document.querySelector('.map-jarea').textContent='✳ '+b.name;}
+ if(origin){origin.addEventListener('change',route);destination.addEventListener('change',route);document.querySelectorAll('[data-origin]').forEach(pin=>pin.addEventListener('click',()=>{origin.value=pin.dataset.origin;route()}));route()}
+ const branch=document.querySelector('#delivery-branch');function delivery(){const b=data.branches.find(x=>x.id===branch.value),panel=document.querySelector('#delivery-panel');panel.replaceChildren(text('p','JAREA COFFEE'),text('h3','Cabang '+b.name),text('p','Pilih layanan untuk melihat menu, harga, dan ketersediaan pengantaran.'));const actions=document.createElement('div');actions.className='actions';Object.entries(b.delivery).forEach(([name,url])=>actions.append(external(url,'Pesan di '+name)));panel.append(actions)}if(branch){branch.addEventListener('change',delivery);delivery()}
+}).catch(()=>{const panel=document.querySelector('#route-summary,#delivery-panel')||document.querySelector('#result-count');if(panel)panel.textContent='Data belum berhasil dimuat. Muat ulang halaman atau hubungi Jarea melalui kanal resmi di footer.';document.querySelectorAll('[data-menu]').forEach(b=>{b.disabled=true;b.textContent='Detail belum tersedia'})});
