@@ -1,0 +1,52 @@
+/* Lapisan "kedai": header, penutup, tombol, dan transisi antar halaman (semua halaman). */
+:root{--coffee:#2a1712;--cream:#fff6e9;--ease:cubic-bezier(.2,.8,.2,1)}
+body{overflow-x:clip;background:var(--cream)}
+html{scroll-padding-top:110px}
+
+header.topbar{position:sticky;top:14px;z-index:40;max-width:1240px;margin:14px auto 0;width:calc(100% - 32px);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 26px;background:var(--white);border:2px solid var(--coffee);border-radius:99px;box-shadow:0 6px 0 var(--coffee);transition:transform .45s var(--ease)}
+header.topbar.is-away{transform:translateY(-150%)}
+header.topbar:focus-within{transform:none}
+.topbar .brand{font-size:34px;letter-spacing:-3px}
+.topbar .brand span{font-size:6.5px;letter-spacing:1.4px;margin-top:6px}
+.topbar nav{gap:4px;font-size:13px}
+.topbar nav a{padding:8px 13px;border-radius:99px;transition:background .25s,color .25s}
+.topbar nav a:hover{background:var(--yellow);color:var(--coffee)}
+.topbar nav a[aria-current]{background:var(--coffee);color:var(--cream);text-decoration:none}
+.topbar .button.small{border-radius:99px;padding:12px 22px}
+
+.button{border-radius:99px}
+.topbar .button,.button:not(.outline):not(.light){color:var(--white);border-color:var(--coffee);box-shadow:0 4px 0 var(--coffee)}
+.button:not(.outline):not(.light):hover{background:var(--coffee);color:var(--cream)}
+.product-art,.drink-art,.article-visual,.map-board,.order-panel{border-radius:24px}
+
+.outro{background:var(--red);color:var(--cream);padding:90px 6% 0;text-align:center;border-radius:48px 48px 0 0;overflow:clip}
+.outro .outro-kicker{font-family:'Playpen Sans',cursive;font-weight:500;font-size:clamp(22px,2.6vw,32px);color:var(--yellow);margin-bottom:8px}
+.outro h2{font-size:clamp(40px,6vw,82px);line-height:1.08;color:var(--cream);margin-bottom:30px}
+.outro .button{background:var(--cream);color:var(--coffee);border-color:var(--coffee)}
+.outro .button:hover{background:var(--yellow);color:var(--coffee)}
+.wordmark{display:flex;justify-content:center;font:800 clamp(130px,31vw,470px)/.78 'Nunito Sans',sans-serif;letter-spacing:-.075em;color:var(--yellow);margin-top:40px;user-select:none;padding-bottom:.06em}
+.wordmark span{display:inline-block;transition:transform .9s var(--ease)}
+.wordmark span:nth-child(2){transition-delay:.07s}.wordmark span:nth-child(3){transition-delay:.14s}.wordmark span:nth-child(4){transition-delay:.21s}.wordmark span:nth-child(5){transition-delay:.28s}
+.motion .wordmark:not(.is-in) span{transform:translateY(110%)}
+
+footer{background:var(--coffee);color:var(--cream);padding:40px 6% 34px}
+footer .brand{color:var(--cream)}footer .brand span{color:var(--yellow)}
+footer p,footer>small{color:#d9c8bb}
+footer>small{border-color:#5a4037}
+
+/* Transisi pindah halaman: tirai lingkaran (browser yang mendukung). */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .65s var(--ease) both}
+::view-transition-new(root){animation:vt-in .65s var(--ease) both}
+@keyframes vt-out{to{transform:scale(.94);filter:brightness(.55)}}
+@keyframes vt-in{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+
+@media(min-width:761px) and (max-width:1150px){header.topbar{flex-wrap:wrap;border-radius:30px;padding:12px 18px}header.topbar nav{order:3;width:100%;justify-content:center}}
+@media(max-width:760px){
+ header.topbar{padding:10px 12px 10px 20px;border-radius:28px;top:10px;margin-top:10px;width:calc(100% - 20px)}
+ .topbar .nav-toggle{border-radius:99px;border:2px solid var(--coffee);background:var(--yellow);color:var(--coffee);padding:8px 16px}
+ header.topbar nav.open{padding-bottom:6px}
+ header.topbar nav a{border-radius:0}
+ .outro{padding-top:64px;border-radius:30px 30px 0 0}
+}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

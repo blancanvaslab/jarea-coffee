@@ -15,6 +15,11 @@ Buka http://127.0.0.1:4186. Jangan membuka HTML melalui file:// karena data inte
 
 - `content/site.json`: produk, menu, cabang, delivery, landmark, artikel, dan kanal resmi.
 - `build.py`: template halaman dan generator HTML.
+- `src/home.html`, `src/home.css`, `src/home.js`: beranda dan animasi scroll-nya.
+- `src/tentang.html`, `src/tentang.css`, `src/tentang.js`: halaman Tentang & Lokasi.
+- `src/img/`: gambar ilustrasi buatan MCP-Image (background sudah dipotong). Bukan foto asli Jarea.
+- `src/shell.css`: header, penutup, tombol, dan transisi antar halaman.
+- Versi sebelum rombak beranda tersimpan di `../_backup/jarea-site-v1`.
 - `src/`: CSS, interaksi, dan ilustrasi hero.
 - `dist/`: hasil build lokal (14 halaman).
 - `/catatan/`: sumber, hasil verifikasi, dan kebutuhan konten.

@@ -1,0 +1,68 @@
+<!-- 1. Miniatur kedai yang bisa dijelajahi -->
+<section class="t-hero">
+ <div class="t-intro">
+  <p class="h-kicker"><span></span>Tentang & lokasi</p>
+  <h1><span>Halo,</span><span>kita Jarea.</span></h1>
+  <p class="t-hand">kopi lokal, cerita sehari-hari.</p>
+  <p class="t-lead">Coffee shop sekaligus roastery dengan identitas 100% West Java Preanger. Ketuk titik di miniatur buat kenalan.</p>
+  <a class="h-btn" href="#checkpoint">Cari rute ke kedai <i>↓</i></a>
+ </div>
+ <div class="t-diorama">
+  <div class="t-sun" aria-hidden="true"></div>
+  <img src="/img/diorama.png" alt="Miniatur ilustrasi sudut kedai kopi dengan mesin sangrai, bar, karung kopi, dan bangku" width="640" height="677">
+  <button type="button" class="t-spot" style="--x:58%;--y:42%" aria-pressed="true" data-title="Sudut sangrai" data-text="Biji kopi kami sangrai sendiri. Itu sebabnya Jarea disebut roastery, bukan cuma coffee shop."><span>1</span><em>Sudut sangrai</em></button>
+  <button type="button" class="t-spot" style="--x:31%;--y:47%" aria-pressed="false" data-title="Bar seduh" data-text="Tempat Kopi Susu Nyalse dan teman-temannya diracik untuk diminum di kedai."><span>2</span><em>Bar seduh</em></button>
+  <button type="button" class="t-spot" style="--x:72%;--y:61%" aria-pressed="false" data-title="Beans dibawa pulang" data-text="Arabika, House Blend, Robusta, dan green bean. Tanyakan pilihannya ke admin."><span>3</span><em>Rak beans</em></button>
+  <button type="button" class="t-spot" style="--x:52%;--y:74%" aria-pressed="false" data-title="Bangku cerita" data-text="Ambil jeda, ambil tempat. Sisanya urusan obrolan."><span>4</span><em>Bangku cerita</em></button>
+  <div class="t-bubble" aria-live="polite"><b>Sudut sangrai</b><p>Biji kopi kami sangrai sendiri. Itu sebabnya Jarea disebut roastery, bukan cuma coffee shop.</p></div>
+  <small>Miniatur ilustrasi AI, bukan foto atau denah kedai asli</small>
+ </div>
+</section>
+
+<!-- 2. Kalimat yang menyala seiring scroll -->
+<section class="t-story">
+ <p class="t-manifesto">Kami menyangrai <img src="/img/bean1.png" alt=""> biji Java Preanger sendiri, lalu menyeduhnya di kedai <img src="/img/cup.png" alt=""> atau mengantarnya ke pintumu <img src="/img/scooter.png" alt=""> supaya kamu punya alasan buat berhenti sebentar dan <em>bercerita.</em></p>
+</section>
+
+<!-- 3. Rute ngopi -->
+<section class="t-route" id="checkpoint" aria-labelledby="route-title">
+ <div class="t-route-head" data-reveal>
+  <p class="h-kicker"><span></span>Rute ngopi</p>
+  <h2 id="route-title">Berangkat<br>dari mana?</h2>
+ </div>
+ <div class="t-route-grid">
+  <div class="t-picks">
+   <fieldset><legend>1. Titik berangkat</legend><div class="t-chips">{{ORIGINS}}</div></fieldset>
+   <fieldset><legend>2. Cabang tujuan</legend><div class="t-branches">{{BRANCHES}}</div></fieldset>
+  </div>
+  <div class="t-board">
+   <svg viewBox="0 0 640 420" aria-hidden="true">
+    <path class="t-street" d="M-20 80H660M-20 210H660M-20 340H660M110 -20V440M300 -20V440M490 -20V440"/>
+    <path class="t-river" d="M-20 290C120 250 200 330 340 270S560 120 660 140"/>
+    <path class="t-line"/>
+    <g class="t-dot" data-at="dago" transform="translate(110 80)"><circle r="11"/><text y="-22">Cikapayang</text></g>
+    <g class="t-dot" data-at="alun" transform="translate(110 210)"><circle r="11"/><text y="-22">Alun-alun</text></g>
+    <g class="t-dot" data-at="me" transform="translate(110 340)"><circle r="11"/><text y="34">Kamu</text></g>
+    <g class="t-goal" data-at="logam" transform="translate(490 340)"><circle r="18"/><text y="46">Jarea Logam</text></g>
+    <g class="t-goal" data-at="talaga" transform="translate(490 210)"><circle r="18"/><text y="46">Jarea Talaga Bodas</text></g>
+    <g class="t-rider"><image href="/img/scooter.png" x="-50" y="-70" width="100" height="76"/></g>
+   </svg>
+   <small>Skema ilustratif, bukan peta geografis. Garis bukan petunjuk jalan.</small>
+  </div>
+ </div>
+ <div class="t-ticket" aria-live="polite">
+  <div class="t-ticket-main">
+   <p class="t-ticket-label">Tiket ngopi</p>
+   <p class="t-journey"><span class="t-from"></span><i aria-hidden="true">→</i><span class="t-to"></span></p>
+   <p class="t-address"></p>
+   <p class="t-hours">Jam buka: konfirmasi ke admin sebelum berkunjung.</p>
+  </div>
+  <div class="t-ticket-stub">
+   <a class="h-btn t-go" target="_blank" rel="noopener noreferrer"></a>
+   <p>Mager? Antar saja:</p>
+   <div class="t-delivery"></div>
+  </div>
+ </div>
+ <noscript><p class="t-noscript">{{FALLBACK}}</p></noscript>
+</section>
+<script type="application/json" id="t-data">{{DATA}}</script>
