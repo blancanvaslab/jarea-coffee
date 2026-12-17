@@ -1,5 +1,5 @@
 /* Lapisan "kedai": header, penutup, tombol, dan transisi antar halaman (semua halaman). */
-:root{--coffee:#2a1712;--cream:#fff6e9;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--coffee:#3E2723;--cream:#FFF7DA;--ease:cubic-bezier(.2,.8,.2,1)}
 body{overflow-x:clip;background:var(--cream)}
 html{scroll-padding-top:110px}
 
@@ -31,8 +31,8 @@ header.topbar:focus-within{transform:none}
 
 footer{background:var(--coffee);color:var(--cream);padding:40px 6% 34px}
 footer .brand{color:var(--cream)}footer .brand span{color:var(--yellow)}
-footer p,footer>small{color:#d9c8bb}
-footer>small{border-color:#5a4037}
+footer p,footer>small{color:#E6D5B8}
+footer>small{border-color:#A98F7C}
 
 /* Transisi pindah halaman: tirai lingkaran (browser yang mendukung). */
 @view-transition{navigation:auto}
@@ -50,3 +50,284 @@ footer>small{border-color:#5a4037}
  .outro{padding-top:64px;border-radius:30px 30px 0 0}
 }
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* Palet Jarea: merah #E33632, espresso #3E2723, butter #FFEDAC (putih dan garis = turunannya). */
+.h-kicker span,.h-order-head .h-kicker span{background:var(--red)}
+.topbar .button,.button:not(.outline):not(.light){color:#FFEDAC}
+.button:not(.outline):not(.light):hover{color:#FFEDAC}
+.menu-teaser,.closing,.topline{color:#FFEDAC}
+.menu-teaser .eyebrow,.closing>p,.red .product-tag{color:#FFEDAC}
+.outro,.outro h2{color:#FFEDAC}
+body:has(.t-hero){background:linear-gradient(#FFEDAC 0 240px,#FFF7DA 240px)}
+/* Navbar "pulau": logo, menu yang mekar saat disorot, dan tombol pesan */
+header.topbar{max-width:1240px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:none}
+header.topbar>*{pointer-events:auto}
+header.topbar .brand{font-size:26px;letter-spacing:-2.2px;background:#FFFBEB;padding:8px 16px 9px 14px;border-radius:14px;box-shadow:0 8px 24px -14px #3E272366}
+header.topbar .brand span{font-size:5.2px;letter-spacing:1.2px;margin-top:4px}
+header.topbar nav{display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:#3E2723;box-shadow:0 12px 30px -16px #3E2723}
+header.topbar nav a{padding:9px 15px;border-radius:99px;font-size:13px;font-weight:700;color:#FFEDAC;background:none;white-space:nowrap;transition:background .25s,color .25s}
+header.topbar nav a:hover{background:#FFEDAC1F;color:#FFEDAC}
+header.topbar nav a[aria-current]{background:#FFEDAC;color:#3E2723}
+header.topbar .button.small{padding:12px 20px;border:0;border-radius:99px;box-shadow:0 8px 24px -14px #3E2723;background:#E33632;color:#FFEDAC}
+header.topbar .button.small:hover{background:#3E2723;color:#FFEDAC}
+@media(min-width:1000px){
+ header.topbar{flex-wrap:nowrap}
+ header.topbar nav{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;order:0}
+}
+@media(min-width:1000px) and (hover:hover){
+ header.topbar nav{gap:0}
+ header.topbar nav a{max-width:180px;overflow:hidden;transition:max-width .55s var(--ease),padding .55s var(--ease),opacity .3s,background .25s,color .25s}
+ header.topbar nav:not(:hover):not(:focus-within) a:not([aria-current]){max-width:0;padding-left:0;padding-right:0;opacity:0}
+ header.topbar nav:after{content:'Menu +';max-width:100px;overflow:hidden;white-space:nowrap;padding:9px 14px;font-size:13px;font-weight:700;color:#FFEDAC;transition:max-width .4s var(--ease),padding .4s var(--ease),opacity .25s}
+ header.topbar nav:hover:after,header.topbar nav:focus-within:after{max-width:0;padding-left:0;padding-right:0;opacity:0}
+}
+@media(min-width:761px) and (max-width:999px){header.topbar{padding:0;border-radius:0}header.topbar nav{margin:0 auto;flex-wrap:wrap;justify-content:center}}
+@media(max-width:760px){
+ header.topbar{padding:0;border-radius:0}
+ header.topbar .nav-toggle{border:0;border-radius:99px;background:#3E2723;color:#FFEDAC;padding:11px 18px;box-shadow:0 8px 24px -14px #3E2723}
+ header.topbar nav{display:none;width:100%;flex-direction:column;align-items:stretch;border-radius:20px;background:#3E2723;padding:8px}
+ header.topbar nav.open{display:flex;padding-bottom:8px}
+ header.topbar nav a{border:0;border-radius:12px;padding:12px 14px;font-size:14px}
+}
+/* Logo tanpa kotak; berganti warna butter saat melintas di atas section gelap */
+header.topbar .brand{font-size:42px;line-height:.9;letter-spacing:-3.6px;background:none;padding:0;border-radius:0;box-shadow:none;transition:color .25s}
+header.topbar .brand span{font-size:8px;letter-spacing:1.8px;margin-top:6px}
+header.topbar.on-dark .brand,header.topbar.on-dark .brand span{color:#FFEDAC}
+@media(max-width:760px){header.topbar .brand{font-size:36px;letter-spacing:-3px}header.topbar .brand span{font-size:7px;letter-spacing:1.5px}}
+
+/* ===== Menu kedai: satu panggung penuh, warnanya mengikuti minuman ===== */
+.m-stage{position:relative;height:100svh;min-height:620px;margin-top:-78px;overflow:hidden;background:var(--bg);color:var(--ink);transition:background-color .8s var(--ease),color .5s}
+.m-stage h1{position:absolute;z-index:3;left:6%;top:clamp(108px,16svh,160px);margin:0;font:500 clamp(18px,1.8vw,24px)/1.3 'Playpen Sans',cursive;color:inherit;letter-spacing:0}
+.m-slide{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .7s;pointer-events:none}
+.m-slide.is-on{visibility:visible;transition:none}
+.m-title{position:absolute;z-index:2;left:6%;right:6%;top:clamp(148px,24svh,240px);max-width:min(760px,54vw)}
+.m-title h2{margin:0;font:400 clamp(44px,min(7.4vw,13svh),124px)/1.04 'Momo Trust Display',sans-serif;letter-spacing:-.035em;color:inherit;clip-path:inset(0 0 100% 0);translate:0 40px;transition:clip-path .4s var(--ease),translate .4s var(--ease)}
+.m-title p{margin:18px 0 0;font-size:clamp(22px,2.4vw,34px);font-weight:800;opacity:0;translate:0 18px;transition:opacity .3s,translate .4s var(--ease)}
+.is-on .m-title h2{clip-path:inset(-20% -5% -20% -5%);translate:none;transition:clip-path .9s .15s var(--ease),translate .9s .15s var(--ease)}
+.is-on .m-title p{opacity:1;translate:none;transition:opacity .5s .4s,translate .7s .4s var(--ease)}
+.m-slide img{position:absolute;right:0;bottom:84px;height:min(70svh,66vw);width:auto;max-width:none;translate:70% 30%;rotate:14deg;opacity:0;transform-origin:100% 100%;transition:translate .6s var(--ease),rotate .6s var(--ease),opacity .4s}
+.m-slide.is-on img{translate:none;rotate:none;opacity:1;transition:translate 1s var(--ease),rotate 1s var(--ease),opacity .4s}
+.m-arrows{position:absolute;z-index:3;left:6%;bottom:128px;display:flex;gap:10px}
+.m-arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:20px;cursor:pointer;transition:background-color .25s,color .25s}
+.m-arrows button:hover{background:var(--ink);color:var(--bg)}
+.m-index{position:absolute;z-index:3;left:0;right:0;bottom:0;height:96px;display:grid;grid-template-columns:repeat(6,1fr);padding:0 6%;background:var(--bg);transition:background-color .8s var(--ease)}
+.m-index button{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 14px 0 0;border:0;border-top:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:none;color:inherit;text-align:left;cursor:pointer;font-family:inherit}
+.m-index strong{font:400 15px/1.25 'Momo Trust Display',sans-serif}
+.m-index span{font-size:13px;font-weight:700;opacity:.75}
+.m-index button[aria-pressed=true]{border-top-color:var(--ink)}
+.m-index button[aria-pressed=false]{opacity:.55}
+.m-index button[aria-pressed=false]:hover{opacity:1}
+.m-stage small{position:absolute;z-index:3;right:6%;bottom:102px;font-size:10px;opacity:.7}
+@media(prefers-reduced-motion:reduce){.m-stage,.m-stage *{transition:none!important}}
+@media(max-width:860px){
+ .m-stage{min-height:600px;margin-top:-70px}
+ .m-stage h1{top:92px}
+ .m-title{top:128px;max-width:none}
+ .m-title h2{font-size:clamp(36px,11vw,60px)}
+ .m-title p{margin-top:8px}
+ .m-slide img{height:min(46svh,100vw);bottom:86px}
+ .m-arrows{display:none}
+ .m-index{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;height:86px}
+ .m-index::-webkit-scrollbar{display:none}
+ .m-index button{flex:0 0 auto;min-width:118px}
+ .m-stage small{right:auto;left:6%;bottom:90px}
+}
+@media(max-width:860px){.m-slide img{height:auto;width:auto;max-height:min(44svh,380px);max-width:84vw;bottom:108px}.m-stage small{bottom:90px}}
+
+/* ===== Pesan minuman: pesanan menggantung, pilihan sebesar layar ===== */
+.p-stage{position:relative;min-height:100svh;margin-top:-78px;padding:140px 6% 40px;overflow:clip;background:#E33632;color:#FFF7DA;transition:background-color .7s var(--ease)}
+.p-stage[data-branch=talaga]{background:#3E2723}
+.p-copy{position:relative;z-index:2;max-width:min(640px,58vw)}
+.p-stage h1{margin:0 0 18px;font:400 clamp(48px,min(7.4vw,13svh),120px)/1.04 'Momo Trust Display',sans-serif;letter-spacing:-.04em;color:#FFF7DA}
+.p-word{display:block;height:1.14em;overflow:hidden;color:#FFEDAC}
+.p-word>span{display:block}
+.p-word span span{display:block;height:1.14em}
+.motion .p-word>span{animation:p-roll 9s cubic-bezier(.7,-.2,.2,1.2) infinite}
+@keyframes p-roll{0%,18%{translate:0 0}25%,43%{translate:0 -1.14em}50%,68%{translate:0 -2.28em}75%,93%{translate:0 -3.42em}100%{translate:0 -4.56em}}
+.p-lead{max-width:440px;margin:0 0 30px;font-size:15px;line-height:1.65}
+.p-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:22px}
+.p-picker em{font:500 17px 'Playpen Sans',cursive;font-style:normal;width:100%}
+.p-picker button{border:1.5px solid #FFF7DA66;border-radius:99px;background:none;color:#FFF7DA;padding:11px 22px;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.p-picker button[aria-pressed=true]{background:#FFF7DA;border-color:#FFF7DA;color:#3E2723}
+.p-list{display:none}
+.p-list.is-on{display:block}
+.p-list a{position:relative;display:flex;align-items:baseline;gap:18px;padding:14px 0;border-top:1.5px solid #FFF7DA4d;color:inherit;text-decoration:none;overflow:hidden;isolation:isolate}
+.p-list a:before{content:'';position:absolute;z-index:-1;inset:0;background:#FFEDAC;scale:0 1;transform-origin:0 50%;transition:scale .5s var(--ease)}
+.p-list a:hover,.p-list a:focus-visible{color:#3E2723}
+.p-list a:hover:before,.p-list a:focus-visible:before{scale:1 1}
+.p-list small{width:66px;font-size:12px;font-weight:700}
+.p-list strong{flex:1;font:400 clamp(32px,4.4vw,60px)/1.2 'Momo Trust Display',sans-serif;letter-spacing:-.025em;transition:translate .5s var(--ease)}
+.p-list i{font-style:normal;font-size:30px;padding-right:8px;transition:rotate .4s var(--ease)}
+.p-list a:hover strong{translate:14px 0}
+.p-list a:hover i{rotate:45deg}
+.motion .p-list.is-on a{animation:p-in .6s var(--ease) both}.motion .p-list.is-on a+a{animation-delay:.1s}
+@keyframes p-in{from{opacity:0;translate:-40px 0}}
+.p-bag{position:absolute;z-index:1;right:7%;top:0;height:min(82svh,62vw);width:auto;transform-origin:50% -10%}
+.motion .p-bag{animation:p-swing 5s ease-in-out infinite}
+.motion .p-bag.swap{animation:p-drop .9s var(--ease)}
+@keyframes p-swing{0%,100%{rotate:-2.4deg}50%{rotate:2.4deg}}
+@keyframes p-drop{0%{translate:0 0}40%{translate:0 -105%}100%{translate:0 0}}
+.p-note{position:relative;z-index:2;max-width:560px;margin:34px 0 12px;font-size:11px;line-height:1.6;opacity:.75}
+.p-shop{position:relative;z-index:2;color:inherit;font-weight:800;font-size:14px}
+@media(max-width:860px){
+ .p-stage{margin-top:-70px;padding:100px 7% 40px}
+ .p-copy{max-width:none;padding-top:min(56vw,300px)}
+ .p-bag{right:50%;translate:50% 0;height:min(78vw,400px)}
+ .motion .p-bag{translate:50% 0}
+ @keyframes p-drop{0%{translate:50% 0}40%{translate:50% -105%}100%{translate:50% 0}}
+ .p-stage h1{font-size:clamp(46px,14vw,72px)}
+}
+
+/* ===== Coffee Wedding ===== */
+
+
+
+
+
+
+
+
+
+
+.w-burst{position:fixed;z-index:60;pointer-events:none;color:#D4505E;font-style:normal;animation:w-burst 1.1s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes w-burst{to{translate:var(--x) var(--y);rotate:var(--a);opacity:0;scale:.6}}
+
+
+
+
+
+
+
+
+
+
+
+.p-stage h1 .p-word span{color:inherit}
+
+/* ===== Coffee Wedding: surat undangan ===== */
+.w-hero{--ink:#7A1620;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:.85fr 1.15fr;gap:4%;align-items:center;min-height:100svh;margin-top:-78px;padding:130px max(6%,calc((100vw - 1200px)/2)) 70px;background:#F4E1DC;color:var(--ink)}
+.w-hero .h-love p{color:#EBCBC6}
+.w-hero .h-hearts i{color:#E4848E}
+.w-hero .h-wedding-copy>p{max-width:400px;margin:0 0 26px}
+.w-hero .w-kicker{margin:0 0 8px;font:500 19px 'Playpen Sans',cursive}
+.w-hero h1{margin:0 0 20px;font:400 clamp(54px,min(7.6vw,14svh),124px)/1.02 'Momo Trust Display',sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.w-hero .h-btn{background:var(--ink);color:#FDF6E8}
+.w-mail{justify-self:center;width:min(560px,100%,74svh);min-width:0}
+.w-letterbox{position:relative;display:block;width:100%;aspect-ratio:1/1.02;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;container-type:inline-size;transform:perspective(1200px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .4s var(--ease)}
+.w-letterbox span,.w-letterbox svg,.w-letterbox img{display:block;position:absolute}
+.w-back,.w-inside,.w-flap,.w-pocket{background:#E4848E url(/img/wed-paper.webp) center/60cqw;background-blend-mode:soft-light}
+.w-back{left:13%;top:40%;width:84%;height:50%;rotate:15deg;border-radius:1.6cqw;background-color:#D9737F;box-shadow:0 3cqw 5cqw #7A162033}
+.w-back:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:52%;background:inherit;clip-path:polygon(0 100%,46% 3%,50% 0,54% 3%,100% 100%)}
+.w-env{left:2%;top:43%;width:87%;height:50%;rotate:-6deg;perspective:1400px}
+.w-inside{inset:0;border-radius:1.6cqw;background-color:#C9606D;box-shadow:0 4cqw 6cqw -1cqw #7A162055}
+.w-flap{left:0;right:0;top:0;height:62%;z-index:1;background-color:#DC7884;clip-path:polygon(0 0,100% 0,54% 93%,50% 96%,46% 93%);transform-origin:50% 0;transform:rotateX(180deg);filter:brightness(.97);transition:transform .7s .1s cubic-bezier(.5,0,.3,1),z-index 0s .35s}
+.w-letter{left:5%;width:90%;top:-72%;height:150%;z-index:2;background:#FBF4E2;border-radius:.6cqw;box-shadow:0 -1cqw 3cqw #7A16202e;text-align:center;font-family:'Playpen Sans',cursive;color:var(--ink);rotate:1.2deg;transition:translate .9s .55s cubic-bezier(.3,1.25,.4,1),rotate .9s .55s}
+.w-letter>*{position:static!important}
+.w-letter svg{width:14cqw;height:auto;margin:4cqw auto 1cqw;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.w-letter path,.w-bow path{stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 1s 1.2s}
+.w-line{white-space:nowrap;clip-path:inset(-30% 0 -30% 0);transition:clip-path .7s linear}
+.w-line.one{font-size:4.4cqw;line-height:1.7;transition-delay:1.2s}
+.w-line.two{font-size:8cqw;line-height:1.5;transition-delay:1.7s}
+.w-line.three{font-size:4.8cqw;line-height:1.7;transition-delay:2.5s}
+.w-rule{width:58%;height:.35cqw;margin:2cqw auto;background:var(--ink);transform-origin:0 50%;transition:scale .5s 2.3s var(--ease)}
+.w-pocket{inset:0;z-index:3;border-radius:0 0 1.6cqw 1.6cqw;clip-path:polygon(0 6%,3% 5%,46% 54%,50% 56%,54% 54%,97% 5%,100% 6%,100% 100%,0 100%);box-shadow:inset 0 -1cqw 2cqw #7A162022}
+.w-fold{inset:0;z-index:4;pointer-events:none;background:linear-gradient(#FFFFFF66,#FFFFFF66);clip-path:polygon(0 99%,45% 52%,50% 49.5%,55% 52%,100% 99%,100% 100%,99% 100%,54.5% 53%,50% 51%,45.5% 53%,1% 100%,0 100%);filter:drop-shadow(0 -2px 2px #7A162066)}
+.w-letterbox .w-seal{z-index:5;left:50%;top:56%;width:17cqw;height:auto;translate:-50% -50%;filter:drop-shadow(0 1.2cqw 1.4cqw #7A162066);transition:scale .25s .05s}
+.w-from{z-index:5;left:42%;bottom:5%;text-align:left;font:500 3.3cqw/1.25 'Playpen Sans',cursive;color:var(--ink);rotate:-3deg}
+.w-from br+br{margin:0}
+.w-letterbox .w-bow{z-index:5;right:8%;top:42%;width:9cqw;height:auto;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.w-letterbox .w-stamp{z-index:6;right:-7%;top:-9%;width:19cqw;aspect-ratio:4/5;rotate:13deg;padding:1.6cqw;background:#FBF4E2;filter:drop-shadow(0 1cqw 1.4cqw #7A162055);--hole:radial-gradient(circle,#0000 62%,#000 66%);-webkit-mask:var(--hole) 0 0/3cqw 3cqw round,linear-gradient(#000 0 0) center/calc(100% - 3cqw) calc(100% - 3cqw) no-repeat;mask:var(--hole) 0 0/3cqw 3cqw round,linear-gradient(#000 0 0) center/calc(100% - 3cqw) calc(100% - 3cqw) no-repeat;transition:scale .35s 2.9s cubic-bezier(.3,1.7,.5,1),rotate .35s 2.9s,opacity .2s 2.9s}
+.w-letterbox .w-stamp img{position:static;width:100%;height:100%;object-fit:cover}
+.w-cheers{z-index:6;right:2%;bottom:-13%;padding:1.4cqw 4cqw;border-radius:99px;background:var(--ink);color:#FDF6E8;font:500 4cqw/1.4 'Playpen Sans',cursive;rotate:-6deg;transition:scale .5s 3.2s cubic-bezier(.3,1.8,.5,1),opacity .2s 3.2s}
+.w-hint{margin:26px 0 0;text-align:center;font:500 16px 'Playpen Sans',cursive}
+
+/* tertutup: surat masih di dalam, segel mengunci flap */
+.w-letterbox:not(.is-open) .w-flap{z-index:4;transform:none;transition:transform .6s .45s cubic-bezier(.5,0,.3,1),z-index 0s .75s}
+.w-letterbox:not(.is-open) .w-letter{translate:0 49%;rotate:0deg;transition:translate .5s cubic-bezier(.5,0,.3,1),rotate .5s}
+.w-letterbox:not(.is-open) .w-line{clip-path:inset(-30% 100% -30% 0);transition:none}
+.w-letterbox:not(.is-open) .w-rule{scale:0 1;transition:none}
+.w-letterbox:not(.is-open) .w-letter path,.w-letterbox:not(.is-open) .w-bow path{stroke-dashoffset:1;transition:none}
+.w-letterbox:not(.is-open) .w-stamp{opacity:0;scale:2.2;rotate:-20deg;transition:none}
+.w-letterbox:not(.is-open) .w-cheers{opacity:0;scale:.3;transition:none}
+.w-letterbox.is-open .w-seal{animation:w-pop .5s ease}
+@keyframes w-pop{35%{scale:1.22}70%{scale:.94}}
+@media(hover:hover){.w-letterbox.is-open:hover .w-letter{translate:0 -6%;rotate:-1deg;transition-delay:0s}}
+
+/* surat mendarat di meja saat halaman dibuka */
+.motion .w-back{animation:w-land .9s var(--ease) backwards}
+.motion .w-env{animation:w-land .9s .12s var(--ease) backwards}
+@keyframes w-land{from{opacity:0;transform:translateY(-14cqw) rotate(-16deg) scale(1.08)}}
+
+@media(max-width:860px){
+ .w-hero{grid-template-columns:1fr;gap:10px;margin-top:-70px;padding:104px 7% 70px}
+ .w-mail{width:100%}
+}
+.w-back:before{background-blend-mode:soft-light}
+.w-letter{clip-path:inset(-8% -8% -8% -8%);transition:translate .9s .55s cubic-bezier(.3,1.25,.4,1),rotate .9s .55s,clip-path .5s .55s}
+.w-letterbox:not(.is-open) .w-letter{clip-path:inset(0 0 36% 0);transition:translate .5s cubic-bezier(.5,0,.3,1),rotate .5s,clip-path .5s}
+.w-letterbox:not(.is-open) .w-flap{filter:brightness(1.05)}
+
+/* ===== Header selalu terbaca ===== */
+header.topbar.on-dark .button.small{background:#FFEDAC;color:#3E2723}
+header.topbar.on-dark .button.small:hover{background:#FFF7DA;color:#3E2723}
+header.topbar.on-dark nav,header.topbar.on-dark .nav-toggle{box-shadow:0 0 0 1.5px #FFEDAC59}
+
+/* ===== Obrolan wedding yang hidup ===== */
+.w-chat{display:grid;grid-template-columns:1fr minmax(0,440px);gap:6%;align-items:center;max-width:1060px;margin:0 auto;padding:100px 6% 120px;color:#3E2723}
+.w-chat h2{margin:0 0 30px;font:400 clamp(38px,5.4vw,72px)/1.06 'Momo Trust Display',sans-serif;letter-spacing:-.03em}
+.w-send{display:flex;flex-wrap:wrap;gap:10px}
+.w-btn{padding:14px 24px;border-radius:99px;border:2px solid #3E2723;background:#3E2723;color:#FFEDAC;font-weight:800;font-size:14px;text-decoration:none;transition:translate .3s var(--ease)}
+.w-btn.ghost{background:none;color:#3E2723}
+.w-btn:hover{translate:0 -3px}
+.w-note{max-width:420px;margin:28px 0 0;font-size:11px;line-height:1.6;color:#6D524B}
+.w-phone{display:flex;flex-direction:column;height:min(660px,82svh);min-height:500px;border-radius:38px;overflow:hidden;background:#F4E1DC;border:8px solid #3E2723;box-shadow:0 40px 60px -36px #3E2723aa}
+.w-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#3E2723;color:#FFEDAC}
+.w-top div{flex:1;min-width:0}
+.w-top b{display:block;font-size:14px}
+.w-top small{font-size:11px;opacity:.8}
+.w-status.is-typing{color:#9BE3A4;opacity:1}
+.w-ava{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#E33632;color:#FFEDAC;font:400 24px/1 'Momo Trust Display',sans-serif}
+.w-ava:after{content:'';position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#4CC76A;border:2px solid #3E2723}
+.w-replay{width:36px;height:36px;border-radius:50%;border:1.5px solid #FFEDAC55;background:none;color:#FFEDAC;font-size:17px;cursor:pointer;transition:rotate .5s var(--ease)}
+.w-replay:hover{rotate:-180deg}
+.w-thread{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:18px 16px;scrollbar-width:none;background-image:radial-gradient(#E4848E3d 1.6px,transparent 1.8px);background-size:22px 22px}
+.w-thread::-webkit-scrollbar{display:none}
+.w-thread>:first-child{margin-top:auto}
+.w-msg{position:relative;flex:none;align-self:flex-start;max-width:82%;padding:11px 16px;border-radius:20px 20px 20px 6px;background:#FFFBEB;box-shadow:0 8px 16px -14px #3E2723;font-size:14px;font-weight:700;line-height:1.5;transform-origin:0 100%}
+.w-msg p{margin:0}
+.w-msg.me{align-self:flex-end;border-radius:20px 20px 6px 20px;background:#E33632;color:#FFF7DA;transform-origin:100% 100%}
+.w-msg.card{display:flex;align-items:center;gap:10px;min-width:78%}
+.w-msg.card p{flex:1}
+.w-msg.card p span{display:inline-block;margin-right:6px;font-size:18px}
+.w-msg.card:after{content:'✓';display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#3E2723;color:#FFEDAC;font-size:12px}
+.w-tick{display:block;text-align:right;margin-top:2px;font-style:normal;font-size:10px;letter-spacing:-2px;color:#8FD8FF}
+.w-react{position:absolute;left:-8px;bottom:-9px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#FFFBEB;color:#E33632;font-size:13px;box-shadow:0 4px 8px -4px #3E2723}
+.w-typing{flex:none;align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:20px 20px 20px 6px;background:#FFFBEB}
+.w-typing[hidden]{display:none}
+.w-typing i{width:7px;height:7px;border-radius:50%;background:#B98F88;animation:w-dot 1s ease-in-out infinite}
+.w-typing i:nth-child(2){animation-delay:.15s}.w-typing i:nth-child(3){animation-delay:.3s}
+@keyframes w-dot{30%{translate:0 -5px;background:#3E2723}}
+.w-input{display:flex;align-items:center;gap:10px;padding:12px 12px 14px;background:#FFFBEB}
+.w-draft{flex:1;min-width:0;padding:11px 16px;border-radius:99px;background:#F1E6D2;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.w-draft:empty:before{content:'Ketik pesan…';font-weight:600;color:#8D766E}
+.w-draft.is-writing:after{content:'';display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:#E33632;animation:w-caret .7s steps(1) infinite}
+@keyframes w-caret{50%{opacity:0}}
+.w-go{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#E33632;color:#FFF7DA;text-decoration:none;transition:scale .3s var(--ease)}
+.w-go:hover{scale:1.1}
+.w-go.is-sending{animation:w-sent .45s ease}
+@keyframes w-sent{45%{scale:1.3;rotate:-18deg}}
+/* saat diputar: pesan muncul satu per satu */
+.w-phone.is-playing .w-msg:not(.show){display:none}
+.w-phone.is-playing .w-msg.show{animation:w-msg .5s cubic-bezier(.3,1.5,.5,1)}
+.w-phone.is-playing .w-msg.card.show:after{animation:w-check .45s .45s cubic-bezier(.3,1.8,.5,1) backwards}
+.w-phone.is-playing .w-msg.me .w-tick{color:#FFF7DA99;transition:color .3s}
+.w-phone.is-playing .w-msg.me.read .w-tick{color:#8FD8FF}
+.w-phone.is-playing .w-react{scale:0;transition:scale .4s cubic-bezier(.3,2,.5,1)}
+.w-phone.is-playing .w-msg.loved .w-react{scale:1}
+@keyframes w-msg{from{opacity:0;scale:.5;translate:0 16px}}
+@keyframes w-check{from{scale:0;rotate:-90deg}}
+@media(max-width:860px){
+ .w-chat{grid-template-columns:1fr;gap:34px;padding:70px 6% 90px}
+ .w-side{text-align:center}.w-send{justify-content:center}.w-note{margin-inline:auto}
+ .w-phone{height:min(600px,78svh);min-height:460px}
+}

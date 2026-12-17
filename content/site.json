@@ -8,8 +8,12 @@
     {"slug":"green-bean", "name":"Green Bean", "category":"Green bean", "weight":null, "color":"red", "label":"GREEN BEAN", "description":"Cari biji kopi untuk disangrai? Tanyakan pilihan green bean yang tersedia kepada admin Jarea.", "marketplace":null}
   ],
   "menu": [
-    {"id":"nyalse", "name":"Kopi Susu Nyalse", "category":"Kopi susu", "description":"Kopi susu Jarea. Konfirmasi pilihan sajian dan ketersediaannya melalui admin.", "price":null, "demo":false},
-    {"id":"demo-kopi-hitam", "name":"Kopi hitam — contoh", "category":"Contoh menu", "description":"Data demo untuk meninjau pencarian dan detail menu. Bukan menu resmi Jarea.", "price":null, "demo":true}
+    {"id": "nyalse", "name": "Kopi Susu Nyalse", "category": "Kopi susu", "description": "", "price": "Rp18.000", "image": "nyalse", "bg": "#FAE7A0", "ink": "#3E2723", "demo": false},
+    {"id": "demo-aren", "name": "Es Kopi Gula Aren", "category": "Kopi susu", "description": "", "price": "Rp20.000", "image": "aren", "bg": "#FACB9B", "ink": "#3E2723", "demo": true},
+    {"id": "demo-americano", "name": "Es Americano", "category": "Kopi hitam", "description": "", "price": "Rp18.000", "image": "americano", "bg": "#C63A2C", "ink": "#FFF7DA", "demo": true},
+    {"id": "demo-latte", "name": "Cafe Latte", "category": "Espresso", "description": "", "price": "Rp25.000", "image": "latte", "bg": "#31211A", "ink": "#FFEDAC", "demo": true},
+    {"id": "demo-cappuccino", "name": "Cappuccino", "category": "Espresso", "description": "", "price": "Rp25.000", "image": "cappuccino", "bg": "#F4BC89", "ink": "#3E2723", "demo": true},
+    {"id": "demo-v60", "name": "V60 Java Preanger", "category": "Seduh manual", "description": "", "price": "Rp23.000", "image": "v60", "bg": "#F9DE97", "ink": "#3E2723", "demo": true}
   ],
   "branches":[
     {"id":"logam", "name":"Logam", "address":"Jl. Logam No. 38A, Kujangsari, Bandung Kidul, Kota Bandung", "destination":"Jarea Coffee Roasters, Jalan Logam No.38A, Kujangsari, Bandung", "source":"https://www.waze.com/id/live-map/directions/id/jawa-barat/jarea-coffee-roasters?to=place.ChIJFyc2mznnaC4RaGwTiQ0PZms", "delivery":{"GoFood":"https://gofood.link/a/yjGuFFN", "ShopeeFood":"https://shopee.co.id/universal-link/now-food/shop/21266276?deep_and_deferred=1&shareChannel=whatsapp"}},

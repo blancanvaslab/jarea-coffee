@@ -4,14 +4,33 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const motion=document.documentElement.classList.contains('motion');
 const clamp=v=>Math.min(1,Math.max(0,v));
 
-/* Titik di miniatur */
-const spots=$$('.t-spot'),bubble=$('.t-bubble');
-spots.forEach(spot=>spot.addEventListener('click',()=>{
- spots.forEach(s=>s.setAttribute('aria-pressed',String(s===spot)));
- bubble.querySelector('b').textContent=spot.dataset.title;
- bubble.querySelector('p').textContent=spot.dataset.text;
- bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
-}));
+/* Meja foto: klik untuk membaca, seret untuk memindahkan */
+const prints=$$('.t-print'),now=$('.t-now');
+let top=5;
+function pick(card){
+ prints.forEach(c=>{c.classList.toggle('is-on',c===card);c.setAttribute('aria-pressed',String(c===card))});
+ card.style.zIndex=++top;
+ now.querySelector('b').textContent=card.dataset.title;
+ now.querySelector('p').textContent=card.dataset.text;
+ now.classList.remove('pop');void now.offsetWidth;now.classList.add('pop');
+}
+prints.forEach((card,i)=>{
+ let start=null,moved=false,dx=0,dy=0;
+ card.addEventListener('pointerdown',e=>{if(innerWidth<=860)return;start=[e.clientX-dx,e.clientY-dy];moved=false;card.setPointerCapture(e.pointerId);card.style.zIndex=++top});
+ card.addEventListener('pointermove',e=>{
+  if(!start)return;
+  const x=e.clientX-start[0],y=e.clientY-start[1];
+  if(Math.hypot(x-dx,y-dy)>3)moved=true;
+  dx=x;dy=y;card.style.translate=`${dx}px ${dy}px`;card.classList.add('is-drag');
+ });
+ const drop=()=>{start=null;card.classList.remove('is-drag')};
+ card.addEventListener('pointerup',drop);card.addEventListener('pointercancel',drop);
+ card.addEventListener('click',()=>{
+  if(moved){moved=false;return}
+  /* di HP fotonya bertumpuk: ketuk yang teratas untuk pindah ke foto berikutnya */
+  pick(innerWidth<=860&&card.classList.contains('is-on')?prints[(i+1)%prints.length]:card);
+ });
+});
 
 /* Kalimat: pecah per kata, lalu menyala mengikuti scroll */
 const manifesto=$('.t-manifesto');

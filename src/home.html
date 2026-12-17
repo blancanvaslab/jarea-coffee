@@ -1,39 +1,44 @@
 <!-- 1. KEDAI: hero, lalu "banjir kopi" sebagai transisi ke section berikutnya -->
-<section class="h-hero" data-scroll="pin">
- <div class="h-hero-stage">
-  <div class="h-hero-copy">
-   <p class="h-kicker"><span></span>Coffee shop + roastery · Jarea</p>
-   <h1><span class="h-line"><span>Ketemu kopi.</span></span><span class="h-line"><span>Ketemu</span></span><span class="h-line"><span>cerita.</span></span></h1>
-   <p class="h-accent">Nyalse dulu, yuk!</p>
-   <p class="h-intro">Ngopi di kedai, seduh sendiri di rumah. <br>Jarea menyangrai beans sendiri untuk menemani harimu.</p>
-   <div class="h-actions"><a class="h-btn" href="#racik">Racik ngopimu <i>↓</i></a><a class="h-btn h-btn-ghost" href="/menu/">Lihat menu kedai</a></div>
+<section class="h-day" data-scroll="pin" data-scene="0" aria-label="Satu hari di Jarea">
+ <div class="h-day-stage">
+  <div class="h-arc" aria-hidden="true">
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 100 A44 74 0 0 1 94 100"/></svg>
+   <i class="h-sun"></i>
   </div>
+  <div class="h-clock" aria-hidden="true"><span class="h-digit"></span><span class="h-digit"></span><em>:</em><span class="h-digit"></span><span class="h-digit"></span></div>
 
-  <div class="h-window" role="img" aria-label="Ilustrasi jendela kedai Jarea dengan cangkir kopi dan alat seduh">
-   <div class="h-arch" data-depth="6">
-    <div class="h-sun"></div>
-    <div class="h-awning"></div>
-    <div class="h-sign"><b>mampir,</b> yuk!</div>
-    <div class="h-counter"></div>
-   </div>
-   <img class="h-glass" data-depth="14" src="/img/dripper.png" alt="" width="378" height="578">
-   <div class="h-cup" data-depth="28">
-    <div class="h-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-    <img src="/img/cup.png" alt="" width="569" height="433">
-   </div>
-   <div class="h-stamp" data-depth="38" aria-hidden="true">
-    <svg viewBox="0 0 160 160"><defs><path id="stamp-ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><circle cx="80" cy="80" r="76" fill="#F6C647"/><text><textPath href="#stamp-ring" textLength="360">100% WEST JAVA PREANGER ✳ </textPath></text></svg>
-    <b>✳</b>
-   </div>
-   <img class="h-float b1" data-depth="46" src="/img/bean1.png" alt=""><img class="h-float b2" data-depth="22" src="/img/bean4.png" alt=""><img class="h-float b3" data-depth="60" src="/img/bean6.png" alt=""><img class="h-float b4" data-depth="34" src="/img/bean8.png" alt="">
-   <small class="h-note">Visual ilustrasi AI, bukan foto produk asli</small>
+  <div class="h-open">
+   <svg class="h-doodle" viewBox="0 0 90 80" aria-hidden="true">
+    <path class="steam" d="M32 24c-7-7 6-11 0-20"/><path class="steam" d="M45 24c-7-7 6-11 0-20"/><path class="steam" d="M58 24c-7-7 6-11 0-20"/>
+    <path class="line" pathLength="1" d="M20 34h50c0 22-9 36-25 36S20 56 20 34Z"/><path class="line" pathLength="1" d="M69 40c14-3 14 19-4 18"/><path class="line" pathLength="1" d="M14 76c18 3 44 3 62 0"/>
+   </svg>
+   <h1>Ketemu kopi, <em>ketemu cerita.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13C70 4 150 3 212 8c30 3 58 3 84-3"/></svg></em></h1>
+   <p>Satu hari bareng Jarea. Scroll, harinya jalan.</p>
   </div>
+  <div class="h-scribble from" aria-hidden="true"><span>dari pagi,</span><svg viewBox="0 0 60 50"><path pathLength="1" d="M48 4C50 24 34 40 8 42"/><path pathLength="1" d="M17 34 7 42l11 6"/></svg></div>
+  <div class="h-scribble to" aria-hidden="true"><span>sampai malam.</span><svg viewBox="0 0 60 50"><path pathLength="1" d="M12 4C10 24 26 40 52 42"/><path pathLength="1" d="m43 34 10 8-11 6"/></svg></div>
 
-  <div class="h-cue" aria-hidden="true"><span>Scroll, tuang kopinya</span><i></i></div>
+  <ol class="h-moments">
+   <li data-i="1">
+    <div class="h-obj"><img src="/img/dripper.png" alt="Alat seduh V60" width="378" height="578"></div>
+    <div class="h-cap"><h2>Pagi, seduh sendiri.</h2><p>Beans Java Preanger sangraian kami, diseduh di dapurmu.</p><a href="/shop/">Lihat beans</a></div>
+   </li>
+   <li data-i="2">
+    <div class="h-obj ride"><img src="/img/scooter.png" alt="Motor antar Jarea"></div>
+    <div class="h-cap"><h2>Siang, kami antar.</h2><p>Lagi nggak bisa keluar? Pesan dari cabang terdekat.</p><a href="/pesan/">Pesan minuman</a></div>
+   </li>
+   <li data-i="3">
+    <div class="h-obj"><img src="/img/cup.png" alt="Cangkir kopi" width="519" height="405"></div>
+    <div class="h-cap"><h2>Sore, mampir ke kedai.</h2><p>Duduk dulu, nyalse. Kopinya diseduh di depanmu.</p><a href="/menu/">Lihat menu kedai</a></div>
+   </li>
+   <li data-i="4">
+    <div class="h-obj pair"><img src="/img/cup.png" alt="Dua cangkir kopi" width="519" height="405"><img src="/img/cup.png" alt="" width="519" height="405"></div>
+    <div class="h-cap"><h2>Malam, ceritanya panjang.</h2><p>Kopinya sudah habis, obrolannya belum.</p><a href="/tentang/">Cari kedai kami</a></div>
+   </li>
+  </ol>
 
-  <div class="h-flood" aria-hidden="true">
-   <svg class="h-wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 45 Q90 0 180 45 T360 45 T540 45 T720 45 T900 45 T1080 45 T1260 45 T1440 45 V90 H0 Z"/></svg>
-   <div class="h-flood-text"><span>Sebelum jadi cerita,</span><strong>ada biji<br>yang disangrai.</strong></div>
+  <div class="h-hours" role="group" aria-label="Loncat ke waktu">
+   <button type="button" data-i="1">Pagi</button><button type="button" data-i="2">Siang</button><button type="button" data-i="3">Sore</button><button type="button" data-i="4">Malam</button>
   </div>
  </div>
 </section>
@@ -45,24 +50,29 @@
   <h2 id="cine-title" class="h-sr">Perjalanan kopi Jarea dari biji sampai cangkir</h2>
   <div class="h-words" aria-hidden="true"><span class="is-on">Sangrai</span><span>Giling</span><span>Seduh</span></div>
   <div class="h-set" aria-hidden="true">
-   <div class="h-grinder">
-    <img class="p4" src="/img/part4.png" alt=""><img class="p3" src="/img/part3.png" alt=""><img class="p2" src="/img/part2.png" alt=""><img class="p1" src="/img/part1.png" alt="">
-   </div>
+   <div class="h-grinder"><img src="/img/grinder.webp" alt="" width="594" height="1400"></div>
    <img class="h-dripper" src="/img/dripper.png" alt="">
    <img class="h-kettle" src="/img/kettle.png" alt="">
-   <div class="h-finalcup"><div class="h-steam"><i></i><i></i><i></i></div><img src="/img/cup.png" alt=""></div>
-   <canvas class="h-fx"></canvas>
+   <div class="h-finalcup">
+    <div class="h-steam"><i></i><i></i><i></i></div><img src="/img/cup.png" alt="">
+   </div>
   </div>
+  <canvas class="h-fx" aria-hidden="true"></canvas>
   <ol class="h-steps">
-   <li class="is-on"><p class="h-kicker"><span></span>01 · Sangrai</p><h3>Disangrai<br><em>sendiri.</em></h3><p>Jarea bukan hanya tempat ngopi. Sebagai roastery, kami menyangrai biji Java Preanger kami sendiri.</p></li>
-   <li><p class="h-kicker"><span></span>02 · Giling</p><h3>Digiling,<br><em>wangi keluar.</em></h3><p>Sesuaikan dengan alat seduhmu. Pilihan gilingan bisa kamu tanyakan ke admin.</p></li>
-   <li><p class="h-kicker"><span></span>03 · Seduh</p><h3>Dituang<br><em>pelan-pelan.</em></h3><p>Air panas ketemu bubuk. Biarkan mekar dulu, ngopi nggak perlu buru-buru.</p></li>
-   <li class="h-find"><p class="h-kicker"><span></span>04 · Cangkir</p><h3>Cari <em>cangkirmu.</em></h3><a class="h-btn" href="/shop/">Semua beans <i>→</i></a></li>
+   <li class="is-on"><h3>Disangrai<br><em>sendiri.</em></h3><p>Jarea bukan hanya tempat ngopi. Sebagai roastery, kami menyangrai biji Java Preanger kami sendiri.</p></li>
+   <li><h3>Digiling,<br><em>wangi keluar.</em></h3><p>Sesuaikan dengan alat seduhmu. Pilihan gilingan bisa kamu tanyakan ke admin.</p></li>
+   <li><h3>Dituang<br><em>pelan-pelan.</em></h3><p>Air panas ketemu bubuk. Biarkan mekar dulu, ngopi nggak perlu buru-buru.</p></li>
+   <li class="h-find"><h3>Cari <em>cangkirmu.</em></h3></li>
   </ol>
-  <div class="h-orbits">
-   <a class="h-orbit o1" href="/shop/arabika-java-preanger/"><small>Roasted bean</small><span class="h-pack"><img src="/img/bag.png" alt="" loading="lazy"><b>Arabika</b></span><strong>Arabika Java Preanger</strong><i>Lihat beans →</i></a><a class="h-orbit o2" href="/shop/house-blend-java-preanger/"><small>Roasted bean</small><span class="h-pack"><img src="/img/bag.png" alt="" loading="lazy"><b>House Blend</b></span><strong>House Blend Java Preanger</strong><i>Lihat beans →</i></a><a class="h-orbit o3" href="/shop/robusta-java-preanger/"><small>Roasted bean</small><span class="h-pack"><img src="/img/bag.png" alt="" loading="lazy"><b>Robusta</b></span><strong>Robusta Java Preanger</strong><i>Lihat beans →</i></a><a class="h-orbit o4" href="/menu/"><small>Di kedai</small><span class="h-pack"><img src="/img/cup.png" alt="" loading="lazy"></span><strong>Kopi Susu Nyalse</strong><i>Lihat menu →</i></a>
-  </div>
   <div class="h-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+ </div>
+</section>
+
+<section class="h-beans" data-scroll="pin" aria-labelledby="beans-title">
+ <div class="h-beans-stage">
+  <h2 id="beans-title" class="h-sr">Dari Jarea, ke rumah kamu</h2>
+  {{BEANS}}
+  <a class="h-beans-all" href="/shop/">Semua beans →</a>
  </div>
 </section>
 
@@ -70,88 +80,79 @@
 <section class="h-order" id="racik" data-scroll="enter" aria-labelledby="order-title">
  <div class="h-canopy" aria-hidden="true"></div>
  <div class="h-order-head" data-reveal>
-  <p class="h-kicker"><span></span>Kasir Jarea</p>
-  <h2 id="order-title">Hari ini,<br>ngopi gimana?</h2>
-  <p>Tekan satu mood. Struknya kami cetakin, tinggal lanjut.</p>
+  <h2 id="order-title">Hari ini, ngopi gimana?</h2>
  </div>
- <div class="h-order-grid">
-  <div class="h-moods" role="group" aria-label="Pilih mood ngopi">
-   <button type="button" aria-pressed="true" data-mood="kedai"><img src="/img/diorama.png" alt="" loading="lazy"><b>Mau nongkrong</b><small>Ngobrol sambil ngopi di kedai</small></button>
-   <button type="button" aria-pressed="false" data-mood="antar"><img src="/img/scooter.png" alt="" loading="lazy"><b>Mager, antar aja</b><small>Delivery dari cabang terdekat</small></button>
-   <button type="button" aria-pressed="false" data-mood="rumah"><img src="/img/bag.png" alt="" loading="lazy"><b>Seduh sendiri</b><small>Bawa beans Jarea ke rumah</small></button>
-   <button type="button" aria-pressed="false" data-mood="nikah"><img src="/img/cup.png" alt="" loading="lazy"><b>Mau nikahan</b><small>Kopi di hari bahagia</small></button>
+ <div class="h-mood">
+  <p class="h-lead">aku lagi mau</p>
+  <div class="h-stagebox">
+   <button type="button" class="h-reel" aria-label="Ganti mood berikutnya"><span class="h-reel-in"><span>nongkrong.</span><span>diantar.</span><span>nyeduh.</span><span>nikahan.</span></span></button>
+   <div class="h-objs" aria-hidden="true"><img class="is-on" src="/img/menu-nyalse.webp" alt=""><img class="" src="/img/scooter.png" alt=""><img class="" src="/img/bag.png" alt=""><img class="" src="/img/cup.png" alt=""></div>
   </div>
-  <div class="h-printer">
-   <div class="h-slot"><span>jarea</span><i></i></div>
-   <div class="h-paper-clip">
-    <div class="h-receipts" aria-live="polite">
-     <article class="h-receipt is-on" data-mood="kedai"><header>STRUK NGOPI · KEDAI</header><h3>Nongkrong dulu</h3><ul><li><span>Kopi Susu Nyalse</span><b>1×</b></li><li><span>Obrolan panjang</span><b>∞</b></li><li><span>Buru-buru</span><b>0</b></li></ul><p>Cabang Logam & Talaga Bodas.</p><a class="h-btn" href="/menu/">Lihat menu kedai <i>→</i></a></article>
-     <article class="h-receipt" data-mood="antar"><header>STRUK NGOPI · ANTAR</header><h3>Rebahan tetap ngopi</h3><ul><li><span>Pilih cabang</span><b>1×</b></li><li><span>GoFood / ShopeeFood</span><b>1×</b></li><li><span>Keluar rumah</span><b>0</b></li></ul><p>Menu dan harga mengikuti aplikasi.</p><a class="h-btn" href="/pesan/">Pesan minuman <i>→</i></a></article>
-     <article class="h-receipt" data-mood="rumah"><header>STRUK NGOPI · RUMAH</header><h3>Barista dadakan</h3><ul><li><span>Roasted bean 200 gr</span><b>1×</b></li><li><span>Alat seduhmu</span><b>1×</b></li><li><span>Wangi satu rumah</span><b>✓</b></li></ul><p>Arabika, House Blend, atau Robusta.</p><a class="h-btn" href="/shop/">Jelajahi beans <i>→</i></a></article>
-     <article class="h-receipt" data-mood="nikah"><header>STRUK NGOPI · WEDDING</header><h3>Sah, lalu ngopi</h3><ul><li><span>Tanggal & lokasi</span><b>1×</b></li><li><span>Kopi Susu Nyalse</span><b>✓</b></li><li><span>Tamu ngantuk</span><b>0</b></li></ul><p>Paket dan harga dikonfirmasi admin.</p><a class="h-btn" href="/coffee-wedding/">Coffee Wedding <i>→</i></a></article>
-    </div>
-   </div>
+  <div class="h-moods" role="group" aria-label="Pilih mood ngopi"><button type="button" aria-pressed="true">Nongkrong</button><button type="button" aria-pressed="false">Diantar</button><button type="button" aria-pressed="false">Seduh sendiri</button><button type="button" aria-pressed="false">Nikahan</button><button type="button" class="h-shuffle">Kocokin ↻</button></div>
+  <div class="h-results" aria-live="polite">
+   <div class="h-result is-on"><ul><li>Kopi Susu Nyalse</li><li>Obrolan panjang</li><li>Cabang Logam &amp; Talaga Bodas</li></ul><a class="h-go" href="/menu/">Lihat menu kedai <i>→</i></a></div>
+   <div class="h-result"><ul><li>Pilih cabang</li><li>GoFood / ShopeeFood</li><li>Harga mengikuti aplikasi</li></ul><a class="h-go" href="/pesan/">Pesan minuman <i>→</i></a></div>
+   <div class="h-result"><ul><li>Roasted bean 200 gr</li><li>Arabika, House Blend, Robusta</li><li>Wangi satu rumah</li></ul><a class="h-go" href="/shop/">Jelajahi beans <i>→</i></a></div>
+   <div class="h-result"><ul><li>Kopi Susu Nyalse</li><li>Tanggal &amp; lokasi kamu</li><li>Paket dikonfirmasi admin</li></ul><a class="h-go" href="/coffee-wedding/">Coffee Wedding <i>→</i></a></div>
   </div>
  </div>
 </section>
 
 <div class="h-tapes" aria-hidden="true">
- <div class="h-tape t1"><span>ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳</span></div>
- <div class="h-tape t2"><span>good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳</span></div>
+ <div class="h-tape t1"><div class="h-run"><span>ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ </span><span>ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ ngopi dulu ✳ baru cerita ✳ </span></div></div>
+ <div class="h-tape t2"><div class="h-run"><span>good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ </span><span>good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ good coffee in your hand ✳ 100% West Java Preanger ✳ </span></div></div>
 </div>
 
 <!-- 4. RAK BEANS: scroll ke bawah, rak bergeser ke samping -->
-<section class="h-shelf" data-scroll="pin" aria-labelledby="shelf-title">
- <div class="h-shelf-stage">
-  <div class="h-track">
-   <div class="h-shelf-intro">
-    <p class="h-kicker"><span></span>Rak roastery</p>
-    <h2 id="shelf-title">Dari Jarea,<br>ke rumah<br>kamu.</h2>
-    <p class="h-hand">geser raknya →</p>
-    <a class="h-btn h-btn-ghost" href="/shop/">Semua beans</a>
-   </div>
-   {{BEANS}}
-  </div>
- </div>
-</section>
 
 <!-- 5. WEDDING: lingkaran membuka, amplop undangan terbuka -->
 <section class="h-wedding" data-scroll="enter" aria-labelledby="wedding-title">
+ <div class="h-love" aria-hidden="true"><p>love is brewing ♡ love is brewing ♡ love is brewing ♡ love is brewing ♡ </p><p>you + me + jarea ♡ you + me + jarea ♡ you + me + jarea ♡ you + me + jarea ♡ </p></div>
+ <div class="h-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
  <div class="h-wedding-copy" data-reveal>
   <p class="h-kicker"><span></span>Jarea Coffee Wedding</p>
   <h2 id="wedding-title">Hari bahagia.<br>Kopinya juga<br>harus ada.</h2>
   <p>Hadirkan Kopi Susu Nyalse di pernikahan kamu. Mulai dengan cerita tentang acara yang sedang kamu siapkan.</p>
   <a class="h-btn" href="/coffee-wedding/">Buka undangannya <i>→</i></a>
  </div>
- <div class="h-envelope" aria-hidden="true">
+ <div class="h-party" aria-hidden="true">
+ <div class="h-envelope">
   <div class="h-env-back"></div>
   <div class="h-invite"><small>kamu diundang</small><b>Love is<br>brewing.</b><span>you + me + jarea</span></div>
   <div class="h-env-front"></div>
   <div class="h-env-flap"></div>
   <div class="h-seal">♡</div>
  </div>
+  <img class="h-toast left" src="/img/cup.png" alt=""><img class="h-toast right" src="/img/cup.png" alt="">
+  <b class="h-clink">cheers!</b>
+ </div>
 </section>
 
 <!-- 6. LOKASI: motor jalan mengikuti scroll -->
 <section class="h-visit" data-scroll="enter" aria-labelledby="visit-title">
- <div class="h-visit-head" data-reveal>
-  <p class="h-kicker"><span></span>Mampir ke kedai</p>
-  <h2 id="visit-title">Gas, ketemu<br>di Jarea.</h2>
+ <h2 id="visit-title">Gas, ketemu di Jarea.</h2>
+ <div class="h-atlas">
+  <div class="h-picker">
+   <div role="group" aria-label="Berangkat dari"><em>dari</em><button type="button" data-from="me" data-x="140" data-y="490" data-origin="" aria-pressed="true">Lokasiku</button><button type="button" data-from="alun" data-x="330" data-y="340" data-origin="Alun-alun Bandung, Jalan Asia Afrika, Bandung" aria-pressed="false">Alun-alun</button><button type="button" data-from="dago" data-x="450" data-y="110" data-origin="Taman Cikapayang Dago, Jalan Ir. H. Juanda No.79, Bandung" aria-pressed="false">Dago</button></div>
+   <div role="group" aria-label="Cabang tujuan"><em>ke</em><button type="button" data-to="logam" data-x="640" data-y="480" aria-pressed="true">Logam</button><button type="button" data-to="talaga" data-x="760" data-y="200" aria-pressed="false">Talaga Bodas</button></div>
+  </div>
+  <div class="h-board">
+   <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta ilustratif menuju cabang Jarea">
+    <g class="h-blocks"></g>
+    <path class="h-river" d="M-20 210 C 180 180 260 300 470 280 S 720 150 1020 180"/>
+    <path class="h-street" d=""/>
+    <path class="h-route-bed" d=""/>
+    <path class="h-route" d=""/>
+    <g class="h-spots"></g>
+    <g class="h-bike"><image href="/img/scooter.png" x="-46" y="-62" width="92" height="71"/></g>
+   </svg>
+  </div>
+  <div class="h-ticket" aria-live="polite">
+   <div data-branch="logam" class="is-on"><h3>Logam</h3><p>Jl. Logam No. 38A, Kujangsari, Bandung Kidul</p><a class="h-go h-maps" href="https://www.google.com/maps/dir/?api=1&destination=Jarea%20Coffee%20Roasters%2C%20Jalan%20Logam%20No.38A%2C%20Kujangsari%2C%20Bandung" target="_blank" rel="noopener noreferrer">Buka rute di Google Maps ↗</a><a class="h-alt" href="/tentang/#checkpoint">Pilih checkpoint →</a></div>
+   <div data-branch="talaga"><h3>Talaga Bodas</h3><p>Titik persisnya belum terverifikasi. Tanyakan ke admin sebelum berangkat.</p><a class="h-go" href="https://wa.me/6285860555764?text=Halo%20Jarea%2C%20boleh%20minta%20titik%20lokasi%20cabang%20Talaga%20Bodas%3F" target="_blank" rel="noopener noreferrer">Tanya titik ke admin ↗</a><a class="h-alt" href="/tentang/#checkpoint">Pilih checkpoint →</a></div>
+  </div>
  </div>
- <div class="h-map" aria-hidden="true">
-  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet">
-   <path class="h-road" d="M80 320 C240 320 220 100 420 110 S 600 350 790 300 S 960 90 1110 110"/>
-   <path class="h-dash" d="M80 320 C240 320 220 100 420 110 S 600 350 790 300 S 960 90 1110 110"/>
-   <g class="h-pin" transform="translate(80 320)"><circle r="14"/><text y="52">kamu di sini</text></g>
-   <g class="h-pin h-pin-end" transform="translate(1110 110)"><circle r="24"/><text y="-42">jarea ✳</text></g>
-   <g class="h-rider"><image href="/img/scooter.png" x="-62" y="-82" width="124" height="95"/></g>
-  </svg>
-  <small>Skema ilustratif, bukan peta geografis</small>
- </div>
- <div class="h-branches">
-  <a href="/tentang/#checkpoint" data-reveal><small>Cabang</small><b>Logam</b><span>Jl. Logam No. 38A, Bandung Kidul</span><i>Pilih checkpoint →</i></a>
-  <a href="/tentang/#checkpoint" data-reveal><small>Cabang</small><b>Talaga Bodas</b><span>Titik lokasi bisa ditanyakan ke admin</span><i>Pilih checkpoint →</i></a>
- </div>
+ <small class="h-map-note">Peta ilustratif, bukan peta geografis. Jarak dan arah tidak berskala.</small>
 </section>
 
 <!-- 7. CATATAN: jurnal ditempel di papan -->
