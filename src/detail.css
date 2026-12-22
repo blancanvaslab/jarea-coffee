@@ -1,0 +1,139 @@
+/* Detail produk: foto penuh di kiri, informasi di kanan */
+.dp{--garis:#3E27232E;--sisi:clamp(28px,5.2vw,112px);--pudar:104px;display:grid;grid-template:auto 1fr/1fr 1fr;grid-template-areas:"foto kembali" "foto info";min-height:max(calc(100svh - 80px),46vw);margin:14px 0 112px;background:var(--cream);color:var(--coffee)}
+.dp-kembali{grid-area:kembali;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:22px var(--sisi) 0;font-size:15px;font-weight:700}
+.dp-kembali span{transition:translate .22s var(--halus)}
+.dp-kembali:hover span{translate:-4px 0}
+.dp-foto{grid-area:foto;position:relative;min-width:0;padding:0;border:0;background:none;cursor:zoom-in}
+/* Foto dua lapis: latar tanpa kemasan (lantainya diperpanjang) dan kemasan di atasnya.
+   Area foto sama seperti sebelumnya; hanya perpanjangan lantai di bawahnya yang memudar ke krem. */
+.dp-foto span{display:block}
+.dp-layar{position:absolute;inset:0 0 calc(-1*var(--pudar));overflow:hidden;-webkit-mask-image:var(--larut);mask-image:var(--larut);--larut:linear-gradient(#000 calc(100% - var(--pudar)),#000000e0 calc(100% - var(--pudar)*.8),#0009 calc(100% - var(--pudar)*.55),#0004 calc(100% - var(--pudar)*.28),#00000012 calc(100% - var(--pudar)*.1),#0000)}
+.dp-ruang{position:absolute;inset:0 0 var(--pudar);container-type:size}
+.dp-adegan{--s:max(100cqw,100cqh);position:absolute;left:calc((100cqw - var(--s))*.49);top:calc((100cqh - var(--s))*.5);width:var(--s);height:var(--s)}
+.dp-adegan img{position:absolute;display:block}
+.dp-latar{left:0;top:0;width:100%;height:auto}
+.dp-kemasan{left:var(--kx);top:var(--ky);width:var(--kw);height:auto}
+a.dp-kembali:focus-visible,.dp :is(button,a):focus-visible{outline:3px solid var(--coffee);outline-offset:3px}
+.dp .dp-foto:focus-visible{outline-offset:-6px}
+.dp-foto .dp-tanda{position:absolute;left:24px;bottom:22px;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 9px;border-radius:99px;background:var(--cream);color:var(--coffee);font-size:13px;line-height:1.4}
+.dp svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dp-info{grid-area:info;align-self:center;min-width:0;padding:16px var(--sisi) 14px}
+.dp-meta{display:flex;justify-content:space-between;gap:20px;margin:0 0 26px;color:var(--deep);font-size:13px;font-weight:700;line-height:1.4;letter-spacing:.09em;text-transform:uppercase}
+.dp h1{margin:0 0 24px;font:400 clamp(38px,5.3vw,84px)/1.04 var(--font-display);letter-spacing:-.04em;text-transform:none;overflow-wrap:break-word}
+.dp-intro{max-width:42ch;margin:0;font-size:17px;line-height:1.6}
+.dp-seduh{margin-top:32px;padding-top:24px;border-top:1px solid var(--garis)}
+.dp h2{margin:0;font:700 18px/1.4 var(--font-body);letter-spacing:0;text-transform:none}
+.dp h2 small{margin-left:8px;color:var(--muted);font-size:14px;font-weight:400}
+.dp-pilihan{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.dp-pilihan button{min-height:44px;padding:0 17px;border:1px solid #3E272370;border-radius:8px;background:transparent;color:var(--coffee);font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dp-pilihan button[aria-pressed=true]{border-color:var(--coffee);background:var(--coffee);color:var(--cream)}
+.dp-tanya{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;margin:26px 0 28px;padding:12px 24px;border-radius:12px;background:var(--red);color:var(--white);font-size:19px;font-weight:800;line-height:1.3;transition:background .22s}
+.dp-tanya svg{stroke-width:1.8;transition:translate .22s var(--halus)}
+/* tempat jawaban sudah disediakan, jadi membuka akordeon tidak menggeser kolom atau foto */
+.dp-rasa{min-height:132px;border-top:1px solid var(--garis)}
+.dp-rasa h2 button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;padding:0;border:0;background:none;color:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
+.dp-rasa i{position:relative;flex:none;width:12px;height:12px;margin-right:2px}
+.dp-rasa i:before,.dp-rasa i:after{content:'';position:absolute;inset:5px 0;background:currentColor;transition:rotate .26s var(--halus)}
+.dp-rasa i:after{rotate:90deg}
+.dp-rasa [aria-expanded=true] i:after{rotate:0deg}
+.dp-lipat{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--halus),visibility .3s}
+.dp-lipat>div{overflow:hidden;min-height:0}
+.dp-lipat p{max-width:52ch;margin:0;padding:0 32px 18px 0;font-size:16px;line-height:1.6}
+.dp-rasa:has([aria-expanded=true]) .dp-lipat{grid-template-rows:1fr;visibility:visible}
+.dp-zoom{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#2A1A17;cursor:zoom-out}
+.dp-zoom::backdrop{background:#2A1A17}
+.dp-zoom img{display:block;width:100%;height:100%;object-fit:contain}
+.dp-tutup{position:absolute;right:20px;top:20px;z-index:1;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--cream);color:var(--coffee);cursor:pointer}
+.dp .dp-tutup:focus-visible{outline-color:var(--cream)}
+html:has(.dp-zoom[open]){overflow:hidden}
+@media(hover:hover){
+ .dp-pilihan button:not([aria-pressed=true]):hover{border-color:var(--coffee);background:#3E27230F}
+ .dp-tanya:hover{background:#C92D2A}
+ .dp-tanya:hover svg{translate:4px 0}
+}
+/* dibuka langsung: latar sudah ada sejak awal, kemasan dan informasi masuk ringan */
+@keyframes dp-taruh{from{opacity:0;translate:0 8px}}
+@keyframes dp-naik{from{opacity:0;translate:0 8px}}
+@keyframes dp-buka{from{opacity:0;scale:.97}}
+.motion:not(.lewat-vt) .dp-kemasan{animation:dp-taruh .42s var(--halus) both}
+.motion:not(.lewat-vt) .dp-info>*{animation:dp-naik .34s var(--halus) both}
+.motion:not(.lewat-vt) .dp-info>:nth-child(2){animation-delay:.03s}
+.motion:not(.lewat-vt) .dp-info>:nth-child(3){animation-delay:.06s}
+.motion:not(.lewat-vt) .dp-info>:nth-child(4){animation-delay:.09s}
+.motion:not(.lewat-vt) .dp-info>:nth-child(5){animation-delay:.12s}
+.motion:not(.lewat-vt) .dp-info>:nth-child(6){animation-delay:.15s}
+.motion .dp-zoom[open] img{animation:dp-buka .3s var(--halus)}
+@media(max-width:999px){
+ .dp{--sisi:24px;--pudar:76px;margin-bottom:84px;grid-template-columns:56fr 44fr;min-height:min(calc(100svh - 148px),78vw)}
+ .dp-kembali{margin-top:12px}
+ .dp-info{padding:8px var(--sisi) 16px}
+ .dp-rasa{min-height:0}
+ .dp-lipat p{padding-right:0;font-size:15px}
+ .dp-meta{margin-bottom:18px;font-size:12px}
+ .dp h1{margin-bottom:18px;font-size:clamp(38px,5vw,52px)}
+ .dp-intro{font-size:16px}
+ .dp-seduh{margin-top:24px;padding-top:20px}
+ .dp-pilihan button{padding:0 14px}
+ .dp-tanya{margin:22px 0 24px;padding:12px 18px;text-wrap:balance}
+}
+@media(max-width:760px){
+ .dp{--sisi:22px;--pudar:60px;display:block;min-height:0;margin:6px 0 34px}
+ .dp-kembali{margin-top:0;margin-bottom:6px}
+ .dp-intro{font-size:17px}
+ .dp-lipat p{font-size:16px}
+ .dp-foto{display:block;width:100%;aspect-ratio:1/1.02}
+ .dp-foto .dp-tanda{left:12px;bottom:8px;gap:6px;padding:2px 10px 2px 7px;font-size:12px}
+ .dp-info{padding-top:62px;padding-bottom:22px}
+ .dp h1{font-size:clamp(40px,12.2vw,52px)}
+}
+@media(prefers-reduced-motion:reduce){.dp *{transition:none!important}}
+/* sambungan ke section merah: foto sudah larut ke krem, jadi sudutnya cukup halus */
+main:has(.dp)+.outro{border-radius:24px 24px 0 0}
+@media(max-width:760px){main:has(.dp)+.outro{border-radius:18px 18px 0 0}}
+
+/* Dari rak ke tangan: kemasan di katalog dan di detail adalah satu elemen (nama "kemasan").
+   Hanya aktif saat transisi.js memasang kelas; transisi halaman lain tidak berubah. */
+@property --sapu{syntax:"<percentage>";inherits:false;initial-value:125%}
+@property --buka{syntax:"<percentage>";inherits:false;initial-value:150%}
+html.pindah:not(.tanpa-kemasan) .dp-kemasan{view-transition-name:kemasan}
+html.pindah .dp-layar{view-transition-name:dp-latar}
+html.pindah .dp-tanda{view-transition-name:dp-tanda}
+html.pindah .dp-meta{view-transition-name:dp-meta}
+html.pindah .dp h1{view-transition-name:dp-judul}
+html.pindah .dp-intro{view-transition-name:dp-intro}
+html.pindah .dp-seduh{view-transition-name:dp-seduh}
+html.pindah .dp-tanya{view-transition-name:dp-tanya}
+html.pindah .dp-rasa{view-transition-name:dp-rasa}
+html:is(.masuk,.balik)::view-transition{background:var(--cream);pointer-events:none}
+html:is(.masuk,.balik)::view-transition-old(root){animation:vt-pudar .17s linear both}
+html:is(.masuk,.balik)::view-transition-new(root){animation:vt-tampil .24s linear both}
+/* kemasan ada di dua halaman, jadi lapisannya dibuat lebih dulu dari latar: urutannya ditetapkan di sini */
+html:is(.masuk,.balik)::view-transition-group(dp-tanda){z-index:3}
+html:is(.masuk,.balik)::view-transition-group(kemasan){z-index:2;animation-duration:.66s;animation-timing-function:cubic-bezier(.42,.02,.14,1)}
+html.balik::view-transition-group(kemasan){animation-duration:.58s}
+/* dua desain kemasan diganti lewat sapuan, bukan ditumpuk transparan: tulisannya tidak pernah dobel */
+html:is(.masuk,.balik)::view-transition-old(kemasan),html:is(.masuk,.balik)::view-transition-new(kemasan){width:100%;height:100%;object-fit:fill;mix-blend-mode:normal}
+html:is(.masuk,.balik)::view-transition-old(kemasan){animation:vt-pudar .06s .25s linear both}
+html:is(.masuk,.balik)::view-transition-new(kemasan){-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--sapu) - 24%),#0000 var(--sapu));mask-image:linear-gradient(100deg,#000 calc(var(--sapu) - 24%),#0000 var(--sapu));animation:vt-sapu .22s .05s linear both}
+html:is(.masuk,.balik)::view-transition-old(kemasan):only-child{animation:vt-pudar .2s linear both}
+html:is(.masuk,.balik)::view-transition-new(kemasan):only-child{-webkit-mask-image:none;mask-image:none;animation:vt-tampil .3s linear both}
+/* latar menyebar lembut dari tempat kemasan mendarat */
+html.masuk::view-transition-new(dp-latar),html.balik::view-transition-old(dp-latar){-webkit-mask-image:radial-gradient(ellipse farthest-corner at 48% 44%,#000 calc(var(--buka) - 50%),#0000 var(--buka));mask-image:radial-gradient(ellipse farthest-corner at 48% 44%,#000 calc(var(--buka) - 50%),#0000 var(--buka))}
+html.masuk::view-transition-new(dp-latar){animation:vt-latar .54s .12s cubic-bezier(.3,.1,.2,1) both}
+html.masuk::view-transition-new(dp-tanda){animation:vt-tampil .24s .56s linear both}
+html.masuk::view-transition-new(dp-meta){animation:vt-naik .28s .34s var(--halus) both}
+html.masuk::view-transition-group(dp-judul){clip-path:inset(-6% -3% -14% -3%)}
+html.masuk::view-transition-new(dp-judul){animation:vt-judul .38s .37s var(--halus) both}
+html.masuk::view-transition-new(dp-intro){animation:vt-naik .28s .42s var(--halus) both}
+html.masuk::view-transition-new(dp-seduh){animation:vt-naik .28s .46s var(--halus) both}
+html.masuk::view-transition-new(dp-tanya){animation:vt-naik .28s .5s var(--halus) both}
+html.masuk::view-transition-new(dp-rasa){animation:vt-naik .28s .53s var(--halus) both}
+html.balik::view-transition-old(dp-latar){animation:vt-latar .34s cubic-bezier(.4,0,.6,1) reverse both}
+html.balik::view-transition-old(dp-tanda),html.balik::view-transition-old(dp-meta),html.balik::view-transition-old(dp-judul),html.balik::view-transition-old(dp-intro),html.balik::view-transition-old(dp-seduh),html.balik::view-transition-old(dp-tanya),html.balik::view-transition-old(dp-rasa){animation:vt-pudar .12s linear both}
+html.balik::view-transition-new(root){animation:vt-tampil .3s .12s linear both}
+@keyframes vt-pudar{to{opacity:0}}
+@keyframes vt-tampil{from{opacity:0}}
+@keyframes vt-naik{from{opacity:0;transform:translateY(8px)}}
+@keyframes vt-judul{from{opacity:0;transform:translateY(34%)}35%{opacity:1}}
+@keyframes vt-sapu{from{--sapu:0%}to{--sapu:125%}}
+@keyframes vt-latar{from{opacity:0;--buka:30%}45%{opacity:1}to{opacity:1;--buka:150%}}

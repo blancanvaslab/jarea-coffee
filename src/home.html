@@ -21,19 +21,19 @@
   <ol class="h-moments">
    <li data-i="1">
     <div class="h-obj"><img src="/img/dripper.png" alt="Alat seduh V60" width="378" height="578"></div>
-    <div class="h-cap"><h2>Pagi, seduh sendiri.</h2><p>Beans Java Preanger sangraian kami, diseduh di dapurmu.</p><a href="/shop/">Lihat beans</a></div>
+    <div class="h-cap"><h2>Pagi, seduh sendiri.</h2><p>Beans Java Preanger sangraian kami, diseduh di dapurmu.</p><a class="tautan-plus" href="/shop/">Lihat beans</a></div>
    </li>
    <li data-i="2">
     <div class="h-obj ride"><img src="/img/scooter.png" alt="Motor antar Jarea"></div>
-    <div class="h-cap"><h2>Siang, kami antar.</h2><p>Lagi nggak bisa keluar? Pesan dari cabang terdekat.</p><a href="/pesan/">Pesan minuman</a></div>
+    <div class="h-cap"><h2>Siang, kami antar.</h2><p>Lagi nggak bisa keluar? Pesan dari cabang terdekat.</p><a class="tautan-plus" href="/pesan/">Pesan minuman</a></div>
    </li>
    <li data-i="3">
     <div class="h-obj"><img src="/img/cup.png" alt="Cangkir kopi" width="519" height="405"></div>
-    <div class="h-cap"><h2>Sore, mampir ke kedai.</h2><p>Duduk dulu, nyalse. Kopinya diseduh di depanmu.</p><a href="/menu/">Lihat menu kedai</a></div>
+    <div class="h-cap"><h2>Sore, mampir ke kedai.</h2><p>Duduk dulu, nyalse. Kopinya diseduh di depanmu.</p><a class="tautan-plus" href="/menu/">Lihat menu kedai</a></div>
    </li>
    <li data-i="4">
     <div class="h-obj pair"><img src="/img/cup.png" alt="Dua cangkir kopi" width="519" height="405"><img src="/img/cup.png" alt="" width="519" height="405"></div>
-    <div class="h-cap"><h2>Malam, ceritanya panjang.</h2><p>Kopinya sudah habis, obrolannya belum.</p><a href="/tentang/">Cari kedai kami</a></div>
+    <div class="h-cap"><h2>Malam, ceritanya panjang.</h2><p>Kopinya sudah habis, obrolannya belum.</p><a class="tautan-plus" href="/tentang/">Cari kedai kami</a></div>
    </li>
   </ol>
 
@@ -79,21 +79,25 @@
 <!-- 3. KASIR: pilih mood, struk keluar -->
 <section class="h-order" id="racik" data-scroll="enter" aria-labelledby="order-title">
  <div class="h-canopy" aria-hidden="true"></div>
- <div class="h-order-head" data-reveal>
-  <h2 id="order-title">Hari ini, ngopi gimana?</h2>
- </div>
- <div class="h-mood">
-  <p class="h-lead">aku lagi mau</p>
-  <div class="h-stagebox">
-   <button type="button" class="h-reel" aria-label="Ganti mood berikutnya"><span class="h-reel-in"><span>nongkrong.</span><span>diantar.</span><span>nyeduh.</span><span>nikahan.</span></span></button>
-   <div class="h-objs" aria-hidden="true"><img class="is-on" src="/img/menu-nyalse.webp" alt=""><img class="" src="/img/scooter.png" alt=""><img class="" src="/img/bag.png" alt=""><img class="" src="/img/cup.png" alt=""></div>
+ <svg class="o-sprite" aria-hidden="true"><symbol id="o-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM16 10h1.6a2.4 2.4 0 0 1 0 5H16M8 3c-1 1.2 1 1.8 0 3M12 3c-1 1.2 1 1.8 0 3"/></symbol><symbol id="o-scooter" viewBox="0 0 24 24"><path d="M6 19a2.4 2.4 0 1 0 0-4.800 2.400 2.400 0 0 0 0 4.800ZM18 19a2.400 2.400 0 1 0 0-4.800 2.400 2.400 0 0 0 0 4.800ZM8.400 16.600h7.200c0-3 1.200-4.600 3-5.200L16.600 5H14M3 13.200c1.600-2 4.600-2 6.200 0l.8 1.200M4 10h5"/></symbol><symbol id="o-dripper" viewBox="0 0 24 24"><path d="M4 4h14l-4 8H8ZM18 6h1.500a1.500 1.500 0 0 1 0 3h-3M6 12h10M8 15h6l2 5H6ZM11 12v3"/></symbol><symbol id="o-rings" viewBox="0 0 24 24"><path d="M9 20.500a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11ZM15.500 20.300A5.500 5.500 0 1 0 12.600 10M7 6.500 9 9.500l2-3L9.900 5H8.100Z"/></symbol><symbol id="o-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4ZM8 9.500h8M8 12.500h5"/></symbol><symbol id="o-pin" viewBox="0 0 24 24"><path d="M12 21c4-4.600 6-7.700 6-10.500a6 6 0 1 0-12 0C6 13.300 8 16.400 12 21ZM12 12.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></symbol><symbol id="o-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7ZM10.500 18h3"/></symbol><symbol id="o-tag" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8ZM8.200 8.200h.01"/></symbol><symbol id="o-bag" viewBox="0 0 24 24"><path d="M7 4h10l1 16H6ZM7 7.500h10M9 12h6v4.500H9Z"/></symbol><symbol id="o-bean" viewBox="0 0 24 24"><path d="M7 18c-4-4-2-11 3-13s9 2 8 7-7 10-11 6ZM16 6c-1 5-6 5-9 12"/></symbol><symbol id="o-steam" viewBox="0 0 24 24"><path d="M7 20c-3-4 3-6 0-10S8 4 8 4M12.500 20c-3-4 3-6 0-10s1-6 1-6M18 20c-3-4 3-6 0-10s1-6 1-6"/></symbol><symbol id="o-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4ZM4 10.500h16M8 3.500V8M16 3.500V8M12 17.500c-2-1.300-2.600-2.200-2.600-3 0-1.300 1.900-1.600 2.600-.3.700-1.300 2.600-1 2.600.3 0 .8-.6 1.700-2.600 3Z"/></symbol><symbol id="o-check" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4ZM8.500 10.500l2.500 2.500 4.500-4.500"/></symbol></svg>
+ <div class="o-stage" data-mood="kedai">
+  <div class="o-head">
+   <h2 id="order-title">Hari ini, ngopi gimana?</h2>
+   <p class="o-lead">aku lagi mau<svg viewBox="0 0 92 70" aria-hidden="true"><path pathLength="1" d="M6 12C40 2 78 12 74 34c-3 15-26 14-24 1 2-12 27-6 22 26"/><path pathLength="1" d="M58 50l13 13 10-16"/></svg></p>
   </div>
-  <div class="h-moods" role="group" aria-label="Pilih mood ngopi"><button type="button" aria-pressed="true">Nongkrong</button><button type="button" aria-pressed="false">Diantar</button><button type="button" aria-pressed="false">Seduh sendiri</button><button type="button" aria-pressed="false">Nikahan</button><button type="button" class="h-shuffle">Kocokin ↻</button></div>
-  <div class="h-results" aria-live="polite">
-   <div class="h-result is-on"><ul><li>Kopi Susu Nyalse</li><li>Obrolan panjang</li><li>Cabang Logam &amp; Talaga Bodas</li></ul><a class="h-go" href="/menu/">Lihat menu kedai <i>→</i></a></div>
-   <div class="h-result"><ul><li>Pilih cabang</li><li>GoFood / ShopeeFood</li><li>Harga mengikuti aplikasi</li></ul><a class="h-go" href="/pesan/">Pesan minuman <i>→</i></a></div>
-   <div class="h-result"><ul><li>Roasted bean 200 gr</li><li>Arabika, House Blend, Robusta</li><li>Wangi satu rumah</li></ul><a class="h-go" href="/shop/">Jelajahi beans <i>→</i></a></div>
-   <div class="h-result"><ul><li>Kopi Susu Nyalse</li><li>Tanggal &amp; lokasi kamu</li><li>Paket dikonfirmasi admin</li></ul><a class="h-go" href="/coffee-wedding/">Coffee Wedding <i>→</i></a></div>
+  <div class="o-type"><button type="button" class="o-words" aria-label="Aku lagi mau nongkrong. Ketuk untuk ganti mood"><span class="o-word w-kedai is-on" data-i="0"><i style="--n:0">n</i><i style="--n:1">o</i><i style="--n:2">n</i><i style="--n:3">g</i><i style="--n:4">k</i><i style="--n:5">r</i><i style="--n:6">o</i><i style="--n:7">n</i><i style="--n:8">g</i><i style="--n:9">.</i></span><span class="o-word w-antar" data-i="1"><i style="--n:0">d</i><i style="--n:1">i</i><i style="--n:2">a</i><i style="--n:3">n</i><i style="--n:4">t</i><i style="--n:5">a</i><i style="--n:6">r</i><i style="--n:7">.</i></span><span class="o-word w-rumah" data-i="2"><i style="--n:0">n</i><i style="--n:1">y</i><i style="--n:2">e</i><i style="--n:3">d</i><i style="--n:4">u</i><i style="--n:5">h</i><i style="--n:6">.</i></span><span class="o-word w-nikah" data-i="3"><i style="--n:0">n</i><i style="--n:1">i</i><i style="--n:2">k</i><i style="--n:3">a</i><i style="--n:4">h</i><i style="--n:5">a</i><i style="--n:6">n</i><i style="--n:7">.</i></span></button>
+   <svg class="o-scribble" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 20C90 8 210 6 330 11s190 6 262-3C470 14 330 18 214 28c70-7 150-9 236-6"/></svg>
+  </div>
+  <div class="o-scene" aria-hidden="true">
+   <div class="o-layer o-disc" style="--z:-10"><svg viewBox="0 0 200 200"><path d="M92.7 9.1Q100.0 1.0 107.3 9.1Q114.6 17.3 124.2 12.1Q133.9 7.0 137.9 17.1Q142.0 27.3 152.8 25.7Q163.6 24.2 164.0 35.1Q164.3 46.0 175.0 48.3Q185.7 50.5 182.3 60.9Q178.9 71.3 188.2 77.0Q197.5 82.8 190.7 91.4Q184.0 100.0 190.7 108.6Q197.5 117.2 188.2 123.0Q178.9 128.7 182.3 139.1Q185.7 149.5 175.0 151.7Q164.3 154.0 164.0 164.9Q163.6 175.8 152.8 174.3Q142.0 172.7 137.9 182.9Q133.9 193.0 124.2 187.9Q114.6 182.7 107.3 190.9Q100.0 199.0 92.7 190.9Q85.4 182.7 75.8 187.9Q66.1 193.0 62.1 182.9Q58.0 172.7 47.2 174.3Q36.4 175.8 36.0 164.9Q35.7 154.0 25.0 151.7Q14.3 149.5 17.7 139.1Q21.1 128.7 11.8 123.0Q2.5 117.2 9.3 108.6Q16.0 100.0 9.3 91.4Q2.5 82.8 11.8 77.0Q21.1 71.3 17.7 60.9Q14.3 50.5 25.0 48.3Q35.7 46.0 36.0 35.1Q36.4 24.2 47.2 25.7Q58.0 27.3 62.1 17.1Q66.1 7.0 75.8 12.1Q85.4 17.3 92.7 9.1Z"/></svg></div>
+   <div class="o-layer o-arts" style="--z:18"><div class="o-art a-kedai is-on" data-i="0"><img src="/img/menu-nyalse.webp" alt="" width="640" height="851"></div><div class="o-art a-antar" data-i="1"><img src="/img/deliver.webp" alt="" width="599" height="900"></div><div class="o-art a-rumah" data-i="2"><span class="o-pouch"><img src="/img/bag.png" alt="" width="319" height="596"><b>jarea</b></span><img src="/img/menu-v60.webp" alt="" width="638" height="588"></div><div class="o-art a-nikah" data-i="3"><img class="back" src="/img/menu-nyalse.webp" alt="" width="640" height="851"><img src="/img/menu-latte.webp" alt="" width="689" height="701"></div></div>
+   <div class="o-layer o-bits" style="--z:34"><img class="b1" src="/img/bean2.png" alt=""><img class="b2" src="/img/bean5.png" alt=""><img class="b3" src="/img/bean7.png" alt=""><svg class="o-doodle d1 k-kedai is-on" data-i="0" viewBox="0 0 90 70"><path pathLength="1" d="M12 10h62c5 0 6 3 6 8v22c0 5-3 7-7 7H42L26 62l2-15H13c-5 0-7-3-7-8V17c0-5 2-7 6-7ZM24 24c12-2 26-2 40 0M24 34c8-1 14-1 24 0"/></svg><svg class="o-doodle d2 k-kedai is-on" data-i="0" viewBox="0 0 60 60"><path pathLength="1" d="M30 4c2 16 8 22 26 26-18 3-24 10-26 26-3-16-9-23-26-26 17-4 23-10 26-26Z"/></svg><svg class="o-doodle d1 k-antar" data-i="1" viewBox="0 0 110 70"><path pathLength="1" d="M4 14c30-5 62-6 100-3M22 35c26-4 48-4 74-2M8 57c24-4 40-4 62-2"/></svg><svg class="o-doodle d2 k-antar" data-i="1" viewBox="0 0 60 74"><path pathLength="1" d="M30 70C44 52 54 40 54 27A24 24 0 0 0 6 27c0 13 10 25 24 43ZM30 36a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/></svg><svg class="o-doodle d1 k-rumah" data-i="2" viewBox="0 0 90 80"><path pathLength="1" d="M20 74c-14-18 12-26 0-44S26 6 26 6M46 74c-14-18 12-26 0-44S52 6 52 6M72 74c-14-18 12-26 0-44S78 6 78 6"/></svg><svg class="o-doodle d2 k-rumah" data-i="2" viewBox="0 0 60 60"><path pathLength="1" d="M14 48C2 34 8 12 26 7s30 8 27 26-25 30-39 15ZM46 11C42 30 24 28 14 48"/></svg><svg class="o-doodle d1 k-nikah" data-i="3" viewBox="0 0 90 80"><path pathLength="1" d="M45 72C16 52 6 38 9 24 12 9 34 6 45 25 56 6 79 9 81 24c3 15-7 29-36 48Z"/></svg><svg class="o-doodle d2 k-nikah" data-i="3" viewBox="0 0 80 60"><path pathLength="1" d="M28 54a20 20 0 1 0 0-40 20 20 0 0 0 0 40ZM52 54a20 20 0 1 0-9-38"/></svg></div>
+   <div class="o-layer o-sticker" style="--z:26"><svg viewBox="0 0 200 200"><path d="M91.3 12.5Q100.0 1.0 108.7 12.5Q117.4 24.0 130.2 17.4Q143.0 10.8 145.8 24.9Q148.6 39.0 163.0 38.6Q177.4 38.3 173.8 52.2Q170.3 66.2 183.4 72.1Q196.5 78.0 187.3 89.0Q178.0 100.0 187.3 111.0Q196.5 122.0 183.4 127.9Q170.3 133.8 173.8 147.8Q177.4 161.7 163.0 161.4Q148.6 161.0 145.8 175.1Q143.0 189.2 130.2 182.6Q117.4 176.0 108.7 187.5Q100.0 199.0 91.3 187.5Q82.6 176.0 69.8 182.6Q57.0 189.2 54.2 175.1Q51.4 161.0 37.0 161.4Q22.6 161.7 26.2 147.8Q29.7 133.8 16.6 127.9Q3.5 122.0 12.7 111.0Q22.0 100.0 12.7 89.0Q3.5 78.0 16.6 72.1Q29.7 66.2 26.2 52.2Q22.6 38.3 37.0 38.6Q51.4 39.0 54.2 24.9Q57.0 10.8 69.8 17.4Q82.6 24.0 91.3 12.5Z"/></svg><span><b class="is-on" data-i="0">Nongkrong<br>dulu!</b><b class="" data-i="1">Rebahan<br>tetap ngopi</b><b class="" data-i="2">Barista<br>dadakan</b><b class="" data-i="3">Sah,<br>lalu ngopi</b></span></div>
+  </div>
+  <div class="o-panel">
+   <svg class="o-counter" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8C60 3 110 11 180 7s130-5 220 1V14H0Z"/><path d="M0 8C60 3 110 11 180 7s130-5 220 1"/></svg>
+   <div class="o-moods"><div role="group" aria-label="Pilih mood ngopi"><button type="button" aria-pressed="true"><svg class="o-ico" aria-hidden="true"><use href="#o-cup"/></svg><span>Nongkrong</span></button><button type="button" aria-pressed="false"><svg class="o-ico" aria-hidden="true"><use href="#o-scooter"/></svg><span>Diantar</span></button><button type="button" aria-pressed="false"><svg class="o-ico" aria-hidden="true"><use href="#o-dripper"/></svg><span>Seduh sendiri</span></button><button type="button" aria-pressed="false"><svg class="o-ico" aria-hidden="true"><use href="#o-rings"/></svg><span>Nikahan</span></button></div></div>
+   <div class="o-results" aria-live="polite"><div class="o-result is-on" data-i="0"><a class="o-cta" href="/menu/"><span>Lihat menu kedai</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a><ul><li><svg class="o-ico" aria-hidden="true"><use href="#o-cup"/></svg><span>Kopi Susu Nyalse</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-chat"/></svg><span>Obrolan panjang</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-pin"/></svg><span>Cabang Logam &amp; Talaga Bodas</span></li></ul></div><div class="o-result" data-i="1"><a class="o-cta" href="/pesan/"><span>Pesan minuman</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a><ul><li><svg class="o-ico" aria-hidden="true"><use href="#o-pin"/></svg><span>Pilih cabang</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-phone"/></svg><span>GoFood / ShopeeFood</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-tag"/></svg><span>Harga mengikuti aplikasi</span></li></ul></div><div class="o-result" data-i="2"><a class="o-cta" href="/shop/"><span>Jelajahi beans</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a><ul><li><svg class="o-ico" aria-hidden="true"><use href="#o-bag"/></svg><span>Roasted bean 200 gr</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-bean"/></svg><span>Arabika, House Blend, Robusta</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-steam"/></svg><span>Wangi satu rumah</span></li></ul></div><div class="o-result" data-i="3"><a class="o-cta" href="/coffee-wedding/"><span>Coffee Wedding</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a><ul><li><svg class="o-ico" aria-hidden="true"><use href="#o-cup"/></svg><span>Kopi Susu Nyalse</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-calendar"/></svg><span>Tanggal &amp; lokasi kamu</span></li><li><svg class="o-ico" aria-hidden="true"><use href="#o-check"/></svg><span>Paket dikonfirmasi admin</span></li></ul></div></div>
   </div>
  </div>
 </section>
@@ -105,58 +109,54 @@
 
 <!-- 4. RAK BEANS: scroll ke bawah, rak bergeser ke samping -->
 
-<!-- 5. WEDDING: lingkaran membuka, amplop undangan terbuka -->
-<section class="h-wedding" data-scroll="enter" aria-labelledby="wedding-title">
- <div class="h-love" aria-hidden="true"><p>love is brewing ♡ love is brewing ♡ love is brewing ♡ love is brewing ♡ </p><p>you + me + jarea ♡ you + me + jarea ♡ you + me + jarea ♡ you + me + jarea ♡ </p></div>
- <div class="h-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
- <div class="h-wedding-copy" data-reveal>
-  <p class="h-kicker"><span></span>Jarea Coffee Wedding</p>
-  <h2 id="wedding-title">Hari bahagia.<br>Kopinya juga<br>harus ada.</h2>
-  <p>Hadirkan Kopi Susu Nyalse di pernikahan kamu. Mulai dengan cerita tentang acara yang sedang kamu siapkan.</p>
-  <a class="h-btn" href="/coffee-wedding/">Buka undangannya <i>→</i></a>
- </div>
- <div class="h-party" aria-hidden="true">
- <div class="h-envelope">
-  <div class="h-env-back"></div>
-  <div class="h-invite"><small>kamu diundang</small><b>Love is<br>brewing.</b><span>you + me + jarea</span></div>
-  <div class="h-env-front"></div>
-  <div class="h-env-flap"></div>
-  <div class="h-seal">♡</div>
- </div>
-  <img class="h-toast left" src="/img/cup.png" alt=""><img class="h-toast right" src="/img/cup.png" alt="">
-  <b class="h-clink">cheers!</b>
- </div>
-</section>
-
 <!-- 6. LOKASI: motor jalan mengikuti scroll -->
-<section class="h-visit" data-scroll="enter" aria-labelledby="visit-title">
- <h2 id="visit-title">Gas, ketemu di Jarea.</h2>
- <div class="h-atlas">
-  <div class="h-picker">
-   <div role="group" aria-label="Berangkat dari"><em>dari</em><button type="button" data-from="me" data-x="140" data-y="490" data-origin="" aria-pressed="true">Lokasiku</button><button type="button" data-from="alun" data-x="330" data-y="340" data-origin="Alun-alun Bandung, Jalan Asia Afrika, Bandung" aria-pressed="false">Alun-alun</button><button type="button" data-from="dago" data-x="450" data-y="110" data-origin="Taman Cikapayang Dago, Jalan Ir. H. Juanda No.79, Bandung" aria-pressed="false">Dago</button></div>
-   <div role="group" aria-label="Cabang tujuan"><em>ke</em><button type="button" data-to="logam" data-x="640" data-y="480" aria-pressed="true">Logam</button><button type="button" data-to="talaga" data-x="760" data-y="200" aria-pressed="false">Talaga Bodas</button></div>
-  </div>
-  <div class="h-board">
-   <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta ilustratif menuju cabang Jarea">
-    <g class="h-blocks"></g>
-    <path class="h-river" d="M-20 210 C 180 180 260 300 470 280 S 720 150 1020 180"/>
-    <path class="h-street" d=""/>
-    <path class="h-route-bed" d=""/>
-    <path class="h-route" d=""/>
-    <g class="h-spots"></g>
-    <g class="h-bike"><image href="/img/scooter.png" x="-46" y="-62" width="92" height="71"/></g>
-   </svg>
-  </div>
-  <div class="h-ticket" aria-live="polite">
-   <div data-branch="logam" class="is-on"><h3>Logam</h3><p>Jl. Logam No. 38A, Kujangsari, Bandung Kidul</p><a class="h-go h-maps" href="https://www.google.com/maps/dir/?api=1&destination=Jarea%20Coffee%20Roasters%2C%20Jalan%20Logam%20No.38A%2C%20Kujangsari%2C%20Bandung" target="_blank" rel="noopener noreferrer">Buka rute di Google Maps ↗</a><a class="h-alt" href="/tentang/#checkpoint">Pilih checkpoint →</a></div>
-   <div data-branch="talaga"><h3>Talaga Bodas</h3><p>Titik persisnya belum terverifikasi. Tanyakan ke admin sebelum berangkat.</p><a class="h-go" href="https://wa.me/6285860555764?text=Halo%20Jarea%2C%20boleh%20minta%20titik%20lokasi%20cabang%20Talaga%20Bodas%3F" target="_blank" rel="noopener noreferrer">Tanya titik ke admin ↗</a><a class="h-alt" href="/tentang/#checkpoint">Pilih checkpoint →</a></div>
+<section class="h-visit c-city" id="jarea-city" data-scroll="enter" data-state="idle" aria-labelledby="visit-title">
+ <div class="c-stage">
+  <div class="c-world" role="group" aria-label="Peta ilustrasi kota Bandung mini">
+   <picture><source media="(max-width:1099px)" srcset="/img/city-siang-kecil.webp"><img class="c-map day" src="/img/city-siang.webp" alt="" width="3680" height="1786" loading="lazy" decoding="async"></picture>
+   <img class="c-map night" data-src="/img/city-malam.webp" data-small="/img/city-malam-kecil.webp" alt="" width="3680" height="1786">
+   <div class="c-clouds" aria-hidden="true"><i><svg viewBox="0 0 200 80" aria-hidden="true"><path d="M30 68C8 68 4 44 26 40c0-20 28-26 38-12C74 4 116 6 120 32c18-12 42 0 36 18 24-2 28 18 8 18Z"/></svg></i><i><svg viewBox="0 0 200 80" aria-hidden="true"><path d="M30 68C8 68 4 44 26 40c0-20 28-26 38-12C74 4 116 6 120 32c18-12 42 0 36 18 24-2 28 18 8 18Z"/></svg></i><i><svg viewBox="0 0 200 80" aria-hidden="true"><path d="M30 68C8 68 4 44 26 40c0-20 28-26 38-12C74 4 116 6 120 32c18-12 42 0 36 18 24-2 28 18 8 18Z"/></svg></i></div>
+   <svg class="c-birds" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20q9-12 16 0 8-12 16 0"/><path d="M46 10q8-10 14 0 7-10 14 0"/><path d="M78 26q8-10 14 0 7-10 14 0"/></svg>
+   <svg class="c-route" viewBox="-240 0 1840 893" aria-hidden="true"><path class="under"/><path class="over"/></svg>
+   <button type="button" class="c-angkot" aria-label="Angkot"><img src="/img/city-angkot.webp" alt="" width="340" height="308" loading="lazy"></button>
+   <button type="button" class="c-spot" data-say="Gedung Sate! Coba cari tusuk satenya di puncak." style="left:59.891%;top:20.157%;width:8.152%;height:22.396%" aria-label="Gedung Sate"><i aria-hidden="true"></i></button>
+   <button type="button" class="c-spot" data-say="Alun-alun. Paling enak lesehan sore-sore." style="left:53.261%;top:61.030%;width:9.239%;height:13.438%" aria-label="Masjid Raya dan Alun-alun"><i aria-hidden="true"></i></button>
+   <button type="button" class="c-spot" data-say="Braga. Jalannya pelan aja, banyak yang cakep." style="left:66.848%;top:43.673%;width:9.783%;height:14.558%" aria-label="Jalan Braga"><i aria-hidden="true"></i></button>
+   <button type="button" class="c-spot" data-say="Pasupati. Coba lihat pas malam, deh." style="left:90.761%;top:17.917%;width:5.978%;height:19.037%" aria-label="Jembatan Pasupati"><i aria-hidden="true"></i></button>
+   <button type="button" class="c-shop talaga" data-shop="talaga" style="left:75.000%;top:25.532%;width:10.652%" aria-label="Pilih Jarea Talaga Bodas sebagai tujuan">
+     <span class="c-lift"><img class="day" src="/img/city-talaga.webp" alt="" width="800" height="960" loading="lazy"><img class="night" data-src="/img/city-talaga-malam.webp" alt="" width="800" height="960"><svg class="c-steam" style="left:76%;top:1%" viewBox="0 0 40 60" aria-hidden="true"><path d="M12 56c-9-12 9-17 0-30S14 6 14 6M27 56c-9-12 9-17 0-30S29 6 29 6"/></svg></span>
+     <span class="c-bubble">Ngopi di sini, yuk!</span><b class="c-name">Jarea Talaga Bodas</b></button>
+   <button type="button" class="c-shop logam" data-shop="logam" style="left:69.565%;top:78.835%;width:14.565%" aria-label="Pilih Jarea Logam sebagai tujuan">
+     <span class="c-lift"><img class="day" src="/img/city-logam.webp" alt="" width="1000" height="910" loading="lazy"><img class="night" data-src="/img/city-logam-malam.webp" alt="" width="1000" height="910"><svg class="c-steam" style="left:20%;top:38%" viewBox="0 0 40 60" aria-hidden="true"><path d="M12 56c-9-12 9-17 0-30S14 6 14 6M27 56c-9-12 9-17 0-30S29 6 29 6"/></svg></span>
+     <span class="c-bubble">Ngopi di sini, yuk!</span><b class="c-name">Jarea Logam</b></button>
+   <div class="c-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <button type="button" class="c-vespa" aria-label="Vespa Jarea"><span class="c-beam" aria-hidden="true"></span><span class="c-shadow" aria-hidden="true"></span><span class="c-flip"><span class="c-bob"><img class="front" src="/img/city-vespa-depan.webp" alt="" width="320" height="405"><img class="back" src="/img/city-vespa-belakang.webp" alt="" width="320" height="386"></span></span></button>
+   <img class="c-fg day" src="/img/city-depan-siang.webp" alt="" style="left:38.016%;top:28.667%;width:17.174%" loading="lazy"><img class="c-fg night" data-src="/img/city-depan-malam.webp" alt="" style="left:38.016%;top:28.667%;width:17.174%">
+   <button type="button" class="c-sign" data-sign="me" style="left:39.783%;top:88.466%" aria-label="Berangkat dari Lokasiku"><b>Lokasiku</b><i></i></button><button type="button" class="c-sign" data-sign="alun" style="left:51.413%;top:77.492%" aria-label="Berangkat dari Alun-alun"><b>Alun-alun</b><i></i></button><button type="button" class="c-sign" data-sign="dago" style="left:42.391%;top:25.532%" aria-label="Berangkat dari Dago"><b>Dago</b><i></i></button>
+   <button type="button" class="c-cat" aria-label="Kucing tidur"><img class="sleep" src="/img/city-kucing-tidur.webp" alt="" width="200" height="151" loading="lazy"><img class="wake" src="/img/city-kucing-bangun.webp" alt="" width="240" height="320" loading="lazy"><i aria-hidden="true">z</i></button>
+   <img class="c-barista" src="/img/city-barista.webp" alt="" width="200" height="519" loading="lazy">
+   <svg class="c-spark" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 8v26M36 34l18 20M164 34l-18 20M8 96h26M166 96h26"/><path d="M62 150c-10-9-22 0-14 11 4 6 14 13 14 13s10-7 14-13c8-11-4-20-14-11ZM142 138c-8-7-17 0-11 8 3 5 11 10 11 10s8-5 11-10c6-8-3-15-11-8Z"/></svg>
+   <p class="c-say" hidden></p>
   </div>
  </div>
- <small class="h-map-note">Peta ilustratif, bukan peta geografis. Jarak dan arah tidak berskala.</small>
-</section>
-
-<!-- 7. CATATAN: jurnal ditempel di papan -->
-<section class="h-journal" aria-labelledby="journal-title">
- <div class="h-journal-head" data-reveal><p class="h-kicker"><span></span>Jarea Journal · draft editorial</p><h2 id="journal-title">Sambil nunggu<br>kopi, baca ini.</h2><a class="h-btn h-btn-ghost" href="/artikel/">Semua artikel</a></div>
- {{ARTICLES}}
+ <button type="button" class="c-sun" aria-pressed="false" aria-label="Mode malam"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="rays"><path d="M60 6v14M60 100v14M6 60h14M100 60h14M22 22l10 10M88 88l10 10M98 22 88 32M32 88 22 98"/></g><circle class="disc" cx="60" cy="60" r="28"/><path class="face" d="M50 56v4M70 56v4M50 68c6 7 14 7 20 0"/><path class="moon" d="M74 22a40 40 0 1 0 24 58A34 34 0 0 1 74 22Z"/></svg><span>ubah ke malam</span></button>
+ <div class="c-panel">
+  <div class="c-head"><h2 id="visit-title">Gas, ketemu<br>di Jarea!</h2><p class="c-hand">naik Vespa dulu, yuk!<svg viewBox="0 0 150 70" aria-hidden="true"><path d="M4 16C46 2 108 6 134 48"/><path d="M116 40l19 11 6-21"/></svg></p></div>
+  <div class="c-paper">
+   <div class="c-ticket">
+    <p class="c-tt"><b>Tiket keliling</b><span>Jarea City</span></p>
+    <div class="c-row" role="group" aria-label="Berangkat dari"><em>Dari</em><div><button type="button" data-from="me" data-origin="" aria-pressed="true"><span>Lokasiku</span><svg class="c-ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M58 5C22 3 4 12 5 23c2 13 30 17 60 16 32-1 51-8 50-19C114 8 80 3 44 7"/></svg></button><button type="button" data-from="alun" data-origin="Alun-alun Bandung, Jalan Asia Afrika, Bandung" aria-pressed="false"><span>Alun-alun</span><svg class="c-ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M58 5C22 3 4 12 5 23c2 13 30 17 60 16 32-1 51-8 50-19C114 8 80 3 44 7"/></svg></button><button type="button" data-from="dago" data-origin="Taman Cikapayang Dago, Jalan Ir. H. Juanda No.79, Bandung" aria-pressed="false"><span>Dago</span><svg class="c-ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M58 5C22 3 4 12 5 23c2 13 30 17 60 16 32-1 51-8 50-19C114 8 80 3 44 7"/></svg></button></div></div>
+    <div class="c-row" role="group" aria-label="Cabang tujuan"><em>Tujuan</em><div><button type="button" data-to="logam" aria-pressed="true"><span>Jarea Logam</span><svg class="c-ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M58 5C22 3 4 12 5 23c2 13 30 17 60 16 32-1 51-8 50-19C114 8 80 3 44 7"/></svg></button><button type="button" data-to="talaga" aria-pressed="false"><span>Jarea Talaga Bodas</span><svg class="c-ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M58 5C22 3 4 12 5 23c2 13 30 17 60 16 32-1 51-8 50-19C114 8 80 3 44 7"/></svg></button></div></div>
+    <div class="c-go"><button type="button" class="c-gas"><span>Gas, berangkat!</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9"/></svg></button><button type="button" class="c-skip">Lewati</button></div>
+   </div>
+   <div class="c-cards" aria-live="polite">
+    <article class="c-card" data-card="logam"><div class="c-photo"><img src="/img/city-logam.webp" alt="Ilustrasi kedai Jarea Logam" width="1000" height="910" loading="lazy"></div><p class="c-sampai">Sampai juga!</p><h3>Jarea Logam</h3><p>Jl. Logam No. 38A, Kujangsari, Bandung Kidul, Kota Bandung</p><p class="c-jam">Jam buka: konfirmasi ke admin sebelum berkunjung.</p><div class="c-do"><a class="c-maps" href="https://www.google.com/maps/dir/?api=1&destination=Jarea%20Coffee%20Roasters%2C%20Jalan%20Logam%20No.38A%2C%20Kujangsari%2C%20Bandung" data-base="https://www.google.com/maps/dir/?api=1&destination=Jarea%20Coffee%20Roasters%2C%20Jalan%20Logam%20No.38A%2C%20Kujangsari%2C%20Bandung" target="_blank" rel="noopener noreferrer">Buka Google Maps ↗</a><button type="button" class="c-again">Coba rute lain</button><a class="c-alt" href="/tentang/#checkpoint">Pilih checkpoint →</a></div></article>
+    <article class="c-card" data-card="talaga"><div class="c-photo"><img src="/img/city-talaga.webp" alt="Ilustrasi kedai Jarea Talaga Bodas" width="800" height="960" loading="lazy"></div><p class="c-sampai">Sampai juga!</p><h3>Jarea Talaga Bodas</h3><p>Titik persisnya belum terverifikasi. Tanyakan ke admin sebelum berangkat.</p><p class="c-jam">Jam buka: konfirmasi ke admin sebelum berkunjung.</p><div class="c-do"><a href="https://wa.me/6285860555764?text=Halo%20Jarea%2C%20boleh%20minta%20titik%20lokasi%20cabang%20Talaga%20Bodas%3F" target="_blank" rel="noopener noreferrer">Tanya titik ke admin ↗</a><button type="button" class="c-again">Coba rute lain</button><a class="c-alt" href="/tentang/#checkpoint">Pilih checkpoint →</a></div></article>
+    <svg class="c-stamp" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="50"/><path id="c-arc" d="M80 142a62 62 0 1 1 .1 0"/><text><textPath href="#c-arc" startOffset="5%" textLength="340">ARRIVED AT JAREA • BANDUNG •</textPath></text><path class="cup" d="M56 66h40v14a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18ZM96 70c14-3 14 16-1 15M52 106h48"/></svg>
+   </div>
+  </div>
+  <p class="c-direct"><a class="c-quick" href="https://www.google.com/maps/dir/?api=1&destination=Jarea%20Coffee%20Roasters%2C%20Jalan%20Logam%20No.38A%2C%20Kujangsari%2C%20Bandung" data-maps="https://www.google.com/maps/dir/?api=1&destination=Jarea%20Coffee%20Roasters%2C%20Jalan%20Logam%20No.38A%2C%20Kujangsari%2C%20Bandung" data-wa="https://wa.me/6285860555764?text=Halo%20Jarea%2C%20boleh%20minta%20titik%20lokasi%20cabang%20Talaga%20Bodas%3F" target="_blank" rel="noopener noreferrer">Langsung buka Google Maps ↗</a></p>
+ </div>
+ <small class="c-legal">Peta ilustratif, bukan peta geografis. Jarak dan arah tidak berskala. Bentuk kedai adalah ilustrasi.</small>
+ <p class="h-sr c-status" role="status"></p>
 </section>

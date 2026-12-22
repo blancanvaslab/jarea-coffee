@@ -1,0 +1,81 @@
+/* Section "Menu lengkap" di /menu/. Semua kelas berawalan ml-. --u adalah satuan ukuran foto: lebar tiap foto = --lebar x --u. */
+.ml{--ink:#3E2723;--red:#E33632;--halus:cubic-bezier(.22,1,.36,1);--u:clamp(204px,15.6vw,256px);--kolom:clamp(64px,5.2vw,80px);--jarak:clamp(88px,7vw,104px);position:relative;background:var(--hero);color:var(--ink);transition:background-color .8s cubic-bezier(.22,1,.36,1)}
+.ml-dalam{padding:clamp(56px,5.2vw,88px) 5% clamp(60px,5.4vw,92px);border-radius:48px 48px 0 0;background:var(--cream);overflow:clip}
+.ml :is(h2,h3,p,ul){margin:0;padding:0}
+.ml h2{font:400 clamp(38px,3.8vw,56px)/1.1 'Momo Trust Display',sans-serif;letter-spacing:-.035em;text-align:center;text-transform:none;color:inherit}
+.ml-tab{display:flex;justify-content:center;gap:clamp(32px,2.7vw,40px);margin-top:clamp(28px,2.9vw,42px)}
+/* tinggi 44px untuk sentuhan; ikon dan teksnya tetap kecil */
+.ml-tab button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px;border:0;background:none;color:var(--ink);font:600 16px/1 'Nunito Sans',sans-serif;cursor:pointer;transition:color .3s;touch-action:manipulation}
+.ml-tab .ikon{display:block;height:24px;width:auto;overflow:visible;transition:rotate .35s var(--halus),translate .35s var(--halus)}
+.ml-tab .ikon-menu-camilan{height:21px}
+.ml-tab .isi{fill:#E3363200;transition:fill .3s}
+.ml-tab :is(.es,.lipat) path{transition:stroke .3s}
+.ml-tab [aria-selected=true]{color:var(--red)}
+.ml-tab [aria-selected=true] .isi{fill:var(--red)}
+.ml-tab [aria-selected=true] :is(.es,.lipat) path{stroke:var(--cream)}
+.ml :is(.ml-tab button,.ml-nilai):focus-visible{outline:2.5px solid var(--ink);outline-offset:4px;border-radius:10px}
+.ml-panggung{display:grid;margin-top:clamp(36px,3.6vw,56px)}
+.ml-panel{grid-area:1/1;min-width:0;display:flex;flex-direction:column;visibility:hidden}
+.ml-panel.tampil{visibility:visible}
+/* foto sebaris berdiri di garis yang sama lewat subgrid; jarak antarbaris ada di bawah tiap produk */
+.ml-daftar{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--kolom);width:100%;max-width:1240px;margin:0 auto calc(var(--jarak)*-1)!important}
+.ml-produk{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;justify-items:center;padding-bottom:var(--jarak);text-align:center}
+.ml-foto{display:flex;align-items:flex-end;justify-content:center;width:100%}
+.ml-benda{position:relative;display:block;width:calc(var(--lebar)*var(--u));max-width:100%}
+.ml-benda img{position:relative;display:block;width:100%;height:auto;transform-origin:50% 100%;transition:translate .45s var(--halus),scale .45s var(--halus)}
+.ml-bayang{position:absolute;left:var(--mulai);width:var(--alas);bottom:0;height:0;transition:opacity .45s var(--halus),scale .45s var(--halus);transform-origin:50% 50%}
+.ml-bayang:before,.ml-bayang:after{content:'';position:absolute;border-radius:50%}
+.ml-bayang:before{left:-3%;right:-9%;top:-12px;height:19px;background:radial-gradient(closest-side,#4A1F0A8C,#5A2A1040 62%,#5A2A1000)}
+.ml-bayang:after{left:20%;width:118%;top:-23px;height:34px;background:radial-gradient(closest-side,#A8622E4D,#A8622E1F 58%,#A8622E00)}
+.ml .ml-produk h3{align-self:center;padding-top:20px;font:500 18px/1.3 'Nunito Sans',sans-serif;letter-spacing:0;text-transform:none;text-wrap:balance;color:inherit;transition:color .35s}
+.ml-baris{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 12px;padding-top:7px;font-size:16px;line-height:22px}
+.ml-harga{color:var(--red);font-weight:600}
+.ml-harga.kosong{color:#6D524B;font-size:15px}
+.ml-rasa{font-size:15px}
+.ml-nilai{position:relative;display:inline-flex;gap:3px;padding:0;border:0;background:none;color:inherit;cursor:default;touch-action:manipulation}
+.ml-nilai:before{content:'';position:absolute;inset:-14px -8px}
+.ml-nilai i{position:relative;display:block;width:16px;height:16px;background:url(/img/ml-biji-muda.webp) center/contain no-repeat}
+.ml-nilai i:after{content:'';position:absolute;inset:0;background:url(/img/ml-biji.webp) center/contain no-repeat;opacity:0}
+.ml-nilai.gula i{background-image:url(/img/ml-gula-muda.webp)}
+.ml-nilai.gula i:after{background-image:url(/img/ml-gula.webp)}
+.ml-nilai i:not(.isi):after{content:none}
+.ml .nyala .isi:after{opacity:1}
+/* keterangan kecil: hover, fokus keyboard, atau ketukan (.buka) */
+.ml-info{position:absolute;z-index:3;left:50%;top:calc(100% + 9px);padding:4px 10px 5px;border-radius:8px;background:var(--ink);color:var(--cream);font:600 13px/1.3 'Nunito Sans',sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;translate:-50% -4px;transition:opacity .2s,translate .25s var(--halus),visibility 0s .2s}
+.ml-nilai:is(:focus-visible,.buka) .ml-info{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .2s,translate .25s var(--halus)}
+.ml-catatan{padding-top:clamp(48px,4.6vw,72px)!important;margin-top:auto!important;font-size:14px;line-height:1.5;color:#6D524B;text-align:center;text-wrap:balance}
+@media(hover:hover) and (pointer:fine){
+ .ml-produk:hover img{translate:0 -5px;scale:1.03}
+ .ml-produk:hover h3{color:var(--red)}
+ .ml-produk:hover .ml-bayang{opacity:.72;scale:1.05 1}
+ .ml-tab button:hover .ikon{rotate:-5deg;translate:0 -1px}
+ .ml-nilai:hover .ml-info{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .2s .08s,translate .25s .08s var(--halus)}
+}
+.motion .ml-nilai .isi:after{scale:.82;transition:opacity .3s ease-out,scale .38s var(--halus)}
+.motion .ml .nyala .isi:after{scale:1;transition-delay:calc(var(--mulai-isi,0ms) + var(--n)*45ms + var(--i)*70ms)}
+.motion .ml-tab [aria-selected=true] .uap path{animation:ml-uap 2.8s ease-in-out infinite}
+.motion .ml-tab [aria-selected=true] .uap path+path{animation-delay:-1.2s}
+@keyframes ml-uap{50%{translate:.8px -1.8px;opacity:.55}}
+@media(max-width:1099px){
+ .ml{--u:min(24vw,232px);--kolom:clamp(40px,5.4vw,56px);--jarak:clamp(64px,7.8vw,80px)}
+ .ml-dalam{border-radius:40px 40px 0 0}
+ .ml-produk h3{padding-top:18px}
+}
+@media(max-width:699px){
+ .ml{--u:min(39vw,210px);--kolom:clamp(20px,6vw,24px);--jarak:clamp(48px,14.5vw,64px)}
+ .ml-dalam{border-radius:30px 30px 0 0;padding-top:48px}
+ .ml-daftar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-tab{gap:clamp(20px,6.6vw,32px);margin-top:20px}
+ .ml-tab button{font-size:15px;gap:7px}
+ .ml .ml-produk h3{padding-top:16px;font-size:16px}
+ .ml-baris{column-gap:clamp(7px,2.4vw,12px);font-size:15px}
+ .ml-harga.kosong,.ml-rasa{font-size:14px}
+ .ml-nilai i{width:14px;height:14px}
+ .ml-catatan{font-size:13px}
+ .ml-info{left:auto;right:-8px;translate:0 -4px}
+ .ml-nilai:is(:focus-visible,.buka) .ml-info{translate:none}
+}
+/* HP sempit: harga dan lima ikon tetap sebaris */
+@media(max-width:400px){.ml-baris{column-gap:8px}.ml-nilai{gap:2px}}
+@media(max-width:374px){.ml-baris{column-gap:6px;font-size:14px}.ml-nilai i{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){.ml,.ml *,.ml *:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}.ml-produk:hover img{translate:none;scale:1}}
