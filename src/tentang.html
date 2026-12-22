@@ -1,65 +1,134 @@
-<!-- 1. Meja foto: ambil, geser, baca ceritanya -->
-<section class="t-hero">
- <div class="t-copy">
-  <h1><span>Halo,</span> <span>kita Jarea.</span></h1>
-  <p class="t-hand">kopi lokal, cerita sehari-hari.</p>
-  <p class="t-lead">Coffee shop sekaligus roastery dengan identitas 100% West Java Preanger. Ambil satu foto buat kenalan.</p>
-  <div class="t-now" aria-live="polite"><b>Sudut sangrai</b><p>Biji kopi kami sangrai sendiri. Itu sebabnya Jarea disebut roastery, bukan cuma coffee shop.</p></div>
-  <a class="h-btn" href="#checkpoint">Cari rute ke kedai <i>↓</i></a>
+<!-- 1. Main ke rumah Jarea: kedai dari luar, lalu masuk dan jelajahi -->
+<section class="r-rumah" id="rumah" data-state="luar" aria-labelledby="r-judul">
+ <div class="r-salam">
+  <h1 id="r-judul"><span>Halo,</span> <span>kita Jarea.</span></h1>
+  <p class="r-tangan">kopi lokal, cerita sehari-hari.</p>
+  <p class="r-lead">Dari Bandung, kami menyangrai, menyeduh, dan berbagi cerita lewat secangkir kopi Jawa Barat.</p>
+  <div class="r-aksi"><button type="button" class="r-masuk">Main ke dalam, yuk! {{PANAH}}</button><a class="r-taut tautan-plus" href="#checkpoint">Cari rute ke kedai</a></div>
  </div>
- <div class="t-prints">
-  <button type="button" class="t-print is-on" style="--i:0;--x:4%;--y:6%;--r:-8deg" aria-pressed="true" data-title="Sudut sangrai" data-text="Biji kopi kami sangrai sendiri. Itu sebabnya Jarea disebut roastery, bukan cuma coffee shop."><img src="/img/about-roast.webp" alt="Ilustrasi: sudut sangrai" width="640" height="800" draggable="false"><span>Sudut sangrai</span></button>
-  <button type="button" class="t-print" style="--i:1;--x:50%;--y:0%;--r:6deg" aria-pressed="false" data-title="Bar seduh" data-text="Tempat Kopi Susu Nyalse dan teman-temannya diracik untuk diminum di kedai."><img src="/img/about-bar.webp" alt="Ilustrasi: bar seduh" width="640" height="800" draggable="false"><span>Bar seduh</span></button>
-  <button type="button" class="t-print" style="--i:2;--x:12%;--y:48%;--r:5deg" aria-pressed="false" data-title="Beans dibawa pulang" data-text="Arabika, House Blend, Robusta, dan green bean. Tanyakan pilihannya ke admin."><img src="/img/about-shelf.webp" alt="Ilustrasi: beans dibawa pulang" width="640" height="800" draggable="false"><span>Beans dibawa pulang</span></button>
-  <button type="button" class="t-print" style="--i:3;--x:56%;--y:42%;--r:-5deg" aria-pressed="false" data-title="Bangku cerita" data-text="Ambil jeda, ambil tempat. Sisanya urusan obrolan."><img src="/img/about-table.webp" alt="Ilustrasi: bangku cerita" width="640" height="800" draggable="false"><span>Bangku cerita</span></button>
-  <small>Foto ilustrasi AI, bukan foto atau denah kedai asli</small>
+ <div class="r-cerita" role="region" aria-label="Cerita dari dalam kedai" aria-live="polite" tabindex="-1">
+  <article data-cerita="awal"><h2>Silakan masuk.</h2><p>Lihat-lihat dulu. Ketuk sudut yang bikin penasaran, atau ikut kami keliling.</p><button type="button" class="r-taut tautan-plus" data-ke="sangrai">Mulai dari sudut sangrai</button></article>
+  <article data-cerita="sangrai" hidden><p class="r-no"><b>01</b> / 04 <span>Sudut sangrai</span></p><h2>Dari sini, harumnya bermula.</h2><p>Biji kopi kami sangrai sendiri. Itu sebabnya Jarea disebut roastery, bukan cuma coffee shop.</p><a class="r-taut tautan-plus" href="#perjalanan">Kenali prosesnya</a></article>
+  <article data-cerita="bar" hidden><p class="r-no"><b>02</b> / 04 <span>Bar seduh</span></p><h2>Seperti biasa, ya?</h2><p>Tempat Kopi Susu Nyalse dan teman-temannya diracik untuk diminum di kedai.</p><a class="r-taut tautan-plus" href="/menu/">Lihat menu kedai</a></article>
+  <article data-cerita="rak" hidden><p class="r-no"><b>03</b> / 04 <span>Rak biji kopi</span></p><h2>Harumnya boleh dibawa pulang.</h2><p>Arabika, House Blend, Robusta, dan green bean. Bingung pilih yang mana? Tanyakan ke admin.</p><a class="r-taut tautan-plus" href="/shop/">Buka rak di Shop</a></article>
+  <article data-cerita="meja" hidden><p class="r-no"><b>04</b> / 04 <span>Meja cerita</span></p><h2>Duduk dulu, buru-buru nanti.</h2><p>Ambil jeda, ambil tempat. Sisanya urusan obrolan.</p><a class="r-taut tautan-plus" href="#checkpoint">Cari rute ke kedai</a></article>
+  <article data-cerita="kucing" hidden><p class="r-no"><span>Sudut favorit</span></p><h2>Ssst, ada yang bangun.</h2><p>Meregang sebentar, lalu tidur lagi. Tempat paling hangat di kedai memang selalu ada yang punya.</p></article>
+  <div class="r-nav"><button type="button" data-geser="-1" aria-label="Cerita sebelumnya">{{KIRI}}</button><button type="button" data-geser="1" aria-label="Cerita berikutnya">{{KANAN}}</button><button type="button" class="r-taut r-keluar">Balik ke luar</button></div>
  </div>
+ <div class="r-panggung">
+  <div class="r-dunia">
+   <i class="r-bayang"></i>
+   <img class="r-dalam" data-src="/img/rj-dalam.webp" data-kecil="/img/rj-dalam-kecil.webp" alt="" width="2600" height="2100">
+   <img class="r-luar" src="/img/rj-luar.webp" srcset="/img/rj-luar-kecil.webp 1200w, /img/rj-luar.webp 2000w" sizes="(max-width:900px) 112vw, 62vw" alt="Ilustrasi suasana kedai Jarea, bukan bangunan aslinya: atap genteng, kanopi merah krem, Vespa merah, dan dua teman yang sedang ngopi" width="2000" height="1615" fetchpriority="high">
+   {{LAPIS}}
+   <svg class="r-uap u1" viewBox="0 0 60 90" aria-hidden="true"><path d="M20 86C6 66 34 56 20 34S26 10 22 2"/><path d="M40 86C28 70 50 58 40 40S46 20 42 12"/></svg>
+   <svg class="r-uap u2" viewBox="0 0 60 90" aria-hidden="true"><path d="M20 86C6 66 34 56 20 34S26 10 22 2"/><path d="M40 86C28 70 50 58 40 40S46 20 42 12"/></svg>
+   <button type="button" class="r-pintu" aria-label="Ketuk pintu dan masuk ke kedai"></button>
+   {{ZONA}}
+   <p class="r-ketuk" aria-hidden="true">coba ketuk pintunya!<svg viewBox="0 0 70 90"><path d="M6 86C40 80 56 52 52 10M34 26 52 7l13 21"/></svg></p>
+  </div>
+ </div>
+ <p class="r-ket">Ilustrasi suasana, bukan denah kedai asli.</p>
 </section>
 
-<!-- 2. Kalimat yang menyala seiring scroll -->
-<section class="t-story">
- <p class="t-manifesto">Kami menyangrai <img src="/img/bean1.png" alt=""> biji Java Preanger sendiri, lalu menyeduhnya di kedai <img src="/img/cup.png" alt=""> atau mengantarnya ke pintumu <img src="/img/scooter.png" alt=""> supaya kamu punya alasan buat berhenti sebentar dan <em>bercerita.</em></p>
+<!-- 2. Asal kopi -->
+<section class="r-asal" aria-labelledby="r-asal-judul">
+ <div class="r-asal-teks">
+  <h2 id="r-asal-judul">Dari tanah<br>Jawa Barat.</h2>
+  <p>Jarea adalah coffee shop sekaligus roastery dengan identitas <b>100% West Java Preanger</b>. Preanger itu ejaan lama untuk Priangan, dataran tinggi di Jawa Barat yang sudah lama akrab dengan kopi.</p>
+  <div class="r-petik" aria-live="polite"><p class="r-tangan">satu ceri di ranting itu sudah matang. petik, deh.</p><p hidden><b>Satu ceri, biasanya dua biji.</b> Kopi itu buah. Yang kamu seduh adalah bijinya, setelah kulit dan dagingnya dilepas.</p></div>
+  <a class="r-taut tautan-plus" href="/shop/">Kenalan sama biji kopinya</a>
+ </div>
+ <div class="r-ranting"><img src="/img/rj-ranting.webp" alt="Ilustrasi ranting kopi dengan daun, bunga putih, dan ceri merah" width="1255" height="1300" loading="lazy"><button type="button" class="r-ceri" aria-label="Petik ceri kopi" aria-expanded="false"><img src="/img/rj-ceri.webp" alt="" width="358" height="369" loading="lazy"></button></div>
+ <picture class="r-kebun"><source media="(max-width:700px)" srcset="/img/rj-kebun-hp.webp"><img src="/img/rj-kebun.webp" alt="Ilustrasi kebun kopi di dataran tinggi Jawa Barat pada pagi berkabut" width="3000" height="1272" loading="lazy"></picture>
 </section>
 
-<!-- 3. Rute ngopi -->
-<section class="t-route" id="checkpoint" aria-labelledby="route-title">
- <div class="t-route-head" data-reveal>
-  <p class="h-kicker"><span></span>Rute ngopi</p>
-  <h2 id="route-title">Berangkat<br>dari mana?</h2>
+<!-- 3. Dari ceri sampai cangkir -->
+<section class="r-jalan" id="perjalanan" data-tahap="0" aria-labelledby="r-jalan-judul">
+ <h2 id="r-jalan-judul">Panjang juga ya, perjalanan secangkir kopi.</h2>
+ <div class="r-objek" aria-hidden="true">{{OBJEK}}</div>
+ <div class="r-tahap" aria-live="polite">{{TAHAP}}</div>
+ <div class="r-pilih"><button type="button" data-langkah="-1" aria-label="Tahap sebelumnya">{{KIRI}}</button><div role="group" aria-label="Tahap perjalanan kopi">{{PILIH}}</div><button type="button" data-langkah="1" aria-label="Tahap berikutnya">{{KANAN}}</button></div>
+</section>
+
+<!-- 4. Sehari di Jarea -->
+<section class="r-hari" id="sehari-di-jarea" data-waktu="0" aria-labelledby="r-hari-judul">
+ <script>/* tinggi pin dipasang sebelum halaman digambar, supaya posisi scroll tidak lompat saat muat ulang */
+ (h=>{window.HARI_MUAT=()=>document.documentElement.classList.contains('motion')&&matchMedia('(min-width:1001px) and (hover:hover) and (pointer:fine)').matches&&innerHeight-innerWidth*.22115-Math.min(90,Math.max(54,innerWidth*.05))>=350;h.classList.toggle('pin',HARI_MUAT())})(document.currentScript.parentNode)</script>
+ <div class="r-hari-jalur"><div class="r-hari-pin">
+   <div class="r-langit">
+    <div class="r-cakra"><img src="/img/rj-cakrawala.webp" srcset="/img/rj-cakrawala-kecil.webp 1500w, /img/rj-cakrawala.webp 2600w" sizes="(max-width:900px) 900px, 100vw" alt="" width="2600" height="575" loading="lazy"><i></i></div>
+    <div class="r-lintas">
+     <svg class="r-busur" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{BUSUR}}"/></svg><svg class="r-busur lewat" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{BUSUR}}"/></svg>
+     <div role="group" aria-label="Pilih waktu">{{TITIK}}</div>
+     <div class="r-surya" aria-hidden="true"><img class="siang" src="/img/rj-matahari.webp" alt="" width="300" height="298" draggable="false"><img class="malam" src="/img/rj-bulan.webp" alt="" width="300" height="315" draggable="false"></div>
+    </div>
+   </div>
+   <div class="r-hari-isi">
+    <div class="r-hari-kepala"><h2 id="r-hari-judul">Sehari<br>di Jarea.</h2><p class="r-tangan">Dari mesin pertama menyala, <br>sampai cangkir terakhir pulang.</p><p class="r-hari-pengantar">Ada yang datang buat kerja. Ada yang datang buat cerita. Ada juga yang akhirnya jadi langganan.</p></div>
+    <div class="r-foto">{{MOMEN}}</div>
+    <div class="r-hari-jam"><button type="button" data-hari="-1" aria-label="Waktu sebelumnya" disabled><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H1.500M8 1.500 1.500 8 8 14.500"/></svg></button><p aria-live="polite">{{JAM}}</p><button type="button" data-hari="1" aria-label="Waktu berikutnya"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29.500M24 1.500 30.500 8 24 14.500"/></svg></button></div>
+   </div>
+ </div></div>
+ <p class="r-kredit">Foto suasana sementara dari Pexels, bukan dokumentasi tim, tamu, atau kedai Jarea. Jamnya gambaran suasana, bukan jam buka. {{KREDIT}}</p>
+</section>
+
+<!-- 5. Kursi kosong -->
+<section class="r-tutup" aria-labelledby="r-tutup-judul">
+ <div class="r-tutup-teks"><h2 id="r-tutup-judul">Kursinya masih<br>kosong<span class="r-koma">,</span> nih.</h2><div><p>Tinggal kamu sama cerita yang mau dibawa.</p><a class="r-masuk r-main" href="#checkpoint">Main ke Jarea {{PANAH}}</a></div></div>
+ <div class="r-teras"><div class="r-teras-isi"><img src="/img/rj-teras.webp" alt="Ilustrasi meja kecil di depan kedai saat sore, dengan kucing tidur di bangku" width="2752" height="1536" loading="lazy">
+  <a class="r-buku" href="/menu/"><span class="r-buku-teks">Intip menu dulu<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M5 4c1 13 9 21 26 23M22 18l10 9-12 6"/></svg></span><span class="r-buku-badan" aria-hidden="true"><img src="/img/rj-menu-isi.webp" alt="" width="432" height="620" loading="lazy"><img class="sampul" src="/img/rj-menu-sampul.webp" alt="" width="430" height="620" loading="lazy"></span></a>
+  <span class="r-gelas" aria-hidden="true"><svg viewBox="0 0 60 60"><path pathLength="100" d="M22 56c-9-12 9-18 0-30S22 6 22 2"/><path pathLength="100" d="M40 56c-9-12 9-18 0-30s0-20 0-24"/></svg><img src="/img/rj-ikon-5.webp" alt="" width="307" height="240" loading="lazy"></span>
+  <button type="button" class="r-kursi" aria-label="Tarik kursinya" aria-pressed="false"><img src="/img/rj-kursi.webp" alt="" width="504" height="746" loading="lazy"></button>
+  <p class="r-ajak" aria-hidden="true">Duduk sini, yuk.</p></div></div>
+</section>
+
+<!-- 6. Tiket keliling, peta, lalu mampir atau diantar -->
+<section class="r-rute" id="checkpoint" data-status="siap" aria-label="Rute ke kedai">
+ <div class="r-peta"><div class="r-latar" aria-hidden="true"><div class="r-kota">
+  <picture><source media="(max-width:900px)" srcset="/img/city-siang-kecil.webp"><img class="r-dasar" src="/img/city-siang.webp" alt="" width="3680" height="1786" loading="lazy"></picture>
+  <svg class="r-garis" viewBox="-240 0 1840 893" aria-hidden="true"><path class="alas"/><path class="rencana"/><path class="jalan"/></svg>
+  <span class="r-kedai" data-kedai="talaga" style="left:75%;top:25.532%;width:10.652%"><img src="/img/city-talaga.webp" alt="" width="800" height="960" loading="lazy"></span>
+  <span class="r-kedai" data-kedai="logam" style="left:69.565%;top:78.835%;width:14.565%"><img src="/img/city-logam.webp" alt="" width="1000" height="910" loading="lazy"></span>
+  <span class="r-vespa" aria-hidden="true"><span><img class="depan" src="/img/city-vespa-depan.webp" alt="" width="320" height="405" loading="lazy"><img class="belakang" src="/img/city-vespa-belakang.webp" alt="" width="320" height="386" loading="lazy"></span></span>
+  <img class="r-pohon" src="/img/city-depan-siang.webp" alt="" loading="lazy">
+ </div></div>
+ <div class="r-kota r-label" aria-hidden="true">
+  <span class="r-kedai r-nama" data-kedai="talaga" style="left:75%;top:25.532%;width:10.652%;aspect-ratio:800/960"><b>Jarea Talaga Bodas</b></span><span class="r-kedai r-nama" data-kedai="logam" style="left:69.565%;top:78.835%;width:14.565%;aspect-ratio:1000/910"><b>Jarea Logam</b></span>
+  <span class="r-papan" data-papan="me" style="left:39.783%;top:88.466%"><b>Lokasiku</b></span><span class="r-papan" data-papan="alun" style="left:51.413%;top:77.492%"><b>Alun-alun</b></span><span class="r-papan" data-papan="dago" style="left:42.391%;top:25.532%"><b>Dago</b></span>
+ </div><small>Peta ilustratif, tidak berskala.</small></div>
+
+ <form class="r-tiket" onsubmit="return false">
+  <div class="r-tiket-kertas">
+   <p class="r-tiket-kepala"><b>jarea<i>.</i></b><span>Tiket keliling</span><em>Jarea City</em></p>
+   <div class="r-tiket-isi">
+    <fieldset><legend>Dari</legend><div>{{ORIGINS}}</div></fieldset>
+    <fieldset><legend>Tujuan</legend><div>{{BRANCHES}}</div></fieldset>
+   </div>
+   <div class="r-sobek">
+    <img src="/img/city-vespa-depan.webp" alt="" width="320" height="405" loading="lazy">
+    <p class="r-catat"></p>
+    <div class="r-tuju"><button type="button" class="r-gas"><span>Gas, berangkat!</span></button><a class="r-maps" target="_blank" rel="noopener noreferrer" href="{{WA}}">Tanya titik ke admin</a></div>
+    <small>Vespa jalan di peta ilustrasi.</small>
+    <svg class="r-cap" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="49"/><path id="r-cap-lengkung" d="M80 141a61 61 0 1 1 .1 0"/><text><textPath href="#r-cap-lengkung" startOffset="4%" textLength="340">SUDAH SAMPAI • JAREA BANDUNG •</textPath></text><path class="cangkir" d="M56 66h40v14a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18ZM96 70c14-3 14 16-1 15M52 106h48"/></svg>
+   </div>
+  </div>
+  <p class="h-sr" role="status"></p>
+ </form>
+
+ <div class="r-dua">
+  <div class="r-mampir">
+   <p class="r-tangan">Mau mampir?</p>
+   <div aria-live="polite"><h3 class="r-cabang"></h3><p class="r-jalan-nama"></p></div>
+   <p class="r-jam">Jam buka: konfirmasi ke admin sebelum berkunjung.</p>
+   <a class="r-masuk r-go" target="_blank" rel="noopener noreferrer" href="{{WA}}">Tanya titik ke admin</a>
+   <p class="r-go-ket"></p>
+   <noscript><p>{{FALLBACK}}</p></noscript>
+  </div>
+  <div class="r-antar">
+   <div class="r-antar-gambar" aria-hidden="true"><svg viewBox="0 0 120 200"><path pathLength="100" d="M112 40C84 44 58 38 30 43"/><path pathLength="100" d="M96 92C70 96 40 90 6 96"/><path pathLength="100" d="M110 146C88 150 66 144 40 149"/></svg><i></i><span class="r-kirim"><img class="cup" src="/img/rj-tahap-5.webp" alt="" width="557" height="1000" loading="lazy"><img class="tas" src="/img/rj-tas.webp" alt="" width="408" height="620" loading="lazy"><img class="vespa" src="/img/rj-antar-vespa.webp" alt="" width="1100" height="983" loading="lazy"></span></div>
+   <div class="r-antar-teks"><h3>Mager?<br>Biar kami yang jalan.</h3><p>Kopi favoritmu bisa dianterin sampai depan pintu.</p><div class="r-antar-aksi"></div><p class="r-antar-ket"></p></div>
+  </div>
  </div>
- <div class="t-route-grid">
-  <div class="t-picks">
-   <fieldset><legend>1. Titik berangkat</legend><div class="t-chips">{{ORIGINS}}</div></fieldset>
-   <fieldset><legend>2. Cabang tujuan</legend><div class="t-branches">{{BRANCHES}}</div></fieldset>
-  </div>
-  <div class="t-board">
-   <svg viewBox="0 0 640 420" aria-hidden="true">
-    <path class="t-street" d="M-20 80H660M-20 210H660M-20 340H660M110 -20V440M300 -20V440M490 -20V440"/>
-    <path class="t-river" d="M-20 290C120 250 200 330 340 270S560 120 660 140"/>
-    <path class="t-line"/>
-    <g class="t-dot" data-at="dago" transform="translate(110 80)"><circle r="11"/><text y="-22">Cikapayang</text></g>
-    <g class="t-dot" data-at="alun" transform="translate(110 210)"><circle r="11"/><text y="-22">Alun-alun</text></g>
-    <g class="t-dot" data-at="me" transform="translate(110 340)"><circle r="11"/><text y="34">Kamu</text></g>
-    <g class="t-goal" data-at="logam" transform="translate(490 340)"><circle r="18"/><text y="46">Jarea Logam</text></g>
-    <g class="t-goal" data-at="talaga" transform="translate(490 210)"><circle r="18"/><text y="46">Jarea Talaga Bodas</text></g>
-    <g class="t-rider"><image href="/img/scooter.png" x="-50" y="-70" width="100" height="76"/></g>
-   </svg>
-   <small>Skema ilustratif, bukan peta geografis. Garis bukan petunjuk jalan.</small>
-  </div>
- </div>
- <div class="t-ticket" aria-live="polite">
-  <div class="t-ticket-main">
-   <p class="t-ticket-label">Tiket ngopi</p>
-   <p class="t-journey"><span class="t-from"></span><i aria-hidden="true">→</i><span class="t-to"></span></p>
-   <p class="t-address"></p>
-   <p class="t-hours">Jam buka: konfirmasi ke admin sebelum berkunjung.</p>
-  </div>
-  <div class="t-ticket-stub">
-   <a class="h-btn t-go" target="_blank" rel="noopener noreferrer"></a>
-   <p>Mager? Antar saja:</p>
-   <div class="t-delivery"></div>
-  </div>
- </div>
- <noscript><p class="t-noscript">{{FALLBACK}}</p></noscript>
 </section>
 <script type="application/json" id="t-data">{{DATA}}</script>

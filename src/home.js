@@ -5,73 +5,224 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=v=>Math.min(1,Math.max(0,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 const range=(p,a,b)=>clamp((p-a)/(b-a));
 
-/* Kasir: kata, benda, dan rincian berganti bersama */
-const reel=$('.h-reel'),moodTabs=$$('.h-moods button:not(.h-shuffle)'),objs=$$('.h-objs img'),results=$$('.h-result');
+/* Kasir: kata, produk, coretan, stiker, dan rincian berganti bersama sesuai mood */
+const poster=$('.o-stage'),moodTabs=$$('.o-moods [role=group] button'),wordButton=$('.o-words');
+const moodKeys=['kedai','antar','rumah','nikah'],moodParts=$$('.o-stage [data-i]'),scribble=$('.o-scribble');
 let mood=0;
 function setMood(i){
- mood=(i+results.length)%results.length;
- $('.h-reel-in').style.setProperty('--i',mood);
+ const next=(i+moodKeys.length)%moodKeys.length;
+ if(next===mood)return;
+ moodParts.forEach(el=>{const n=+el.dataset.i;el.classList.toggle('is-out',n===mood);el.classList.toggle('is-on',n===next)});
+ mood=next;poster.dataset.mood=moodKeys[mood];
  moodTabs.forEach((t,n)=>t.setAttribute('aria-pressed',String(n===mood)));
- objs.forEach((o,n)=>o.classList.toggle('is-on',n===mood));
- results.forEach((r,n)=>r.classList.toggle('is-on',n===mood));
+ wordButton.setAttribute('aria-label',`Aku lagi mau ${$('.o-word.is-on').textContent} Ketuk untuk ganti mood`);
+ scribble.classList.remove('redraw');void scribble.getBoundingClientRect();scribble.classList.add('redraw');
 }
 moodTabs.forEach((t,i)=>t.addEventListener('click',()=>setMood(i)));
-reel.addEventListener('click',()=>setMood(mood+1));
-$('.h-shuffle').addEventListener('click',()=>setMood(mood+1+Math.floor(Math.random()*(results.length-1))));
+wordButton.addEventListener('click',()=>setMood(mood+1));
+if(motion){
+ /* masuk bertahap sekali, lalu gerak halus hanya selama section terlihat */
+ $$('.o-moods button').forEach((b,n)=>b.style.setProperty('--k',n));
+ new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();poster.classList.add('is-seen','is-arriving');setTimeout(()=>poster.classList.remove('is-arriving'),1600)},{threshold:.3}).observe(poster);
+ new IntersectionObserver(([e])=>poster.classList.toggle('is-live',e.isIntersecting)).observe(poster);
+ let waiting=false;
+ addEventListener('scroll',()=>{
+  if(waiting||!poster.classList.contains('is-live'))return;
+  waiting=true;requestAnimationFrame(()=>{waiting=false;const r=poster.getBoundingClientRect();poster.style.setProperty('--sy',Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight)).toFixed(3))});
+ },{passive:true});
+ if(matchMedia('(hover:hover)').matches){
+  poster.addEventListener('pointermove',e=>{const r=poster.getBoundingClientRect();poster.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));poster.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+  /* tombol utama sedikit tertarik ke kursor */
+  $$('.o-cta').forEach(cta=>{
+   cta.addEventListener('pointermove',e=>{const r=cta.getBoundingClientRect();cta.style.setProperty('--bx',((e.clientX-r.left-r.width/2)*.12).toFixed(1));cta.style.setProperty('--by',((e.clientY-r.top-r.height/2)*.22).toFixed(1))});
+   cta.addEventListener('pointerleave',()=>{cta.style.setProperty('--bx',0);cta.style.setProperty('--by',0)});
+  });
+ }
+}
 
-/* Peta: pilih asal dan cabang, rutenya digambar sambil motor berjalan */
-const svg=$('.h-board svg'),NS='http://www.w3.org/2000/svg';
-const route=$('.h-route'),bed=$('.h-route-bed'),bike=$('.h-bike'),bikeImg=$('.h-bike image');
-const froms=$$('.h-picker [data-from]'),tos=$$('.h-picker [data-to]');
-const make=(tag,attrs,parent)=>{const el=document.createElementNS(NS,tag);for(const k in attrs)el.setAttribute(k,attrs[k]);parent.append(el);return el};
-/* blok kota dan jalan hanya hiasan */
-for(let c=0;c<10;c++)for(let r=0;r<7;r++){
- const n=Math.abs(Math.sin(c*12.9+r*78.2)*43758)%1;
- if(n>.22)make('rect',{x:c*104+12,y:r*92+10,width:58+n*30,height:44+((n*7)%1)*28,rx:10},$('.h-blocks'));
+/* Jarea City: kota mini, rute digambar mengikuti jalan, lalu Vespa berangkat. Satu putaran gambar untuk semuanya, jadi tidak pernah bertumpuk. */
+(()=>{
+const city=$('.c-city'),stage=$('.c-stage'),world=$('.c-world');
+const {W,H,PAD,ANGKOT,SHOPS,NAMES,ROUTES,END,tracer}=KOTA;
+const made={};
+const routeOf=(f,t)=>made[f+t]||=tracer(ROUTES[f][t],END[f][t]);
+
+const vespa=$('.c-vespa'),flip=$('.c-flip'),angkot=$('.c-angkot'),angkotImg=angkot.querySelector('img'),dust=$$('.c-dust i');
+const lines=$$('.c-route path'),say=$('.c-say'),barista=$('.c-barista'),spark=$('.c-spark'),cat=$('.c-cat');
+const froms=$$('[data-from]'),tos=$$('[data-to]'),signs=$$('[data-sign]'),shops=$$('[data-shop]');
+const gas=$('.c-gas'),status=$('.c-status'),quick=$('.c-quick');
+let from='me',to='logam',state='idle',trip=null,live=false,last=0;
+
+/* ---------- kamera ---------- */
+let sw=1,sh=1,base=1,small=false;
+const cam={x:680,y:446,z:1},aim={x:680,y:446,z:1,ax:.5,ay:.5};
+const look=(x,y,z,ax=.5,ay=.5)=>Object.assign(aim,{x,y,z,ax,ay});
+function rest(){if(small){const p=state==='idle'?routeOf(from,to).at(0):[SHOPS[to].x,SHOPS[to].y];look(p[0]+(state==='idle'?80:30),p[1]+(state==='idle'?0:30),state==='idle'?1.25:1.15,.5,.55)}else look(680,446,1)}
+function measure(){
+ sw=stage.clientWidth;sh=stage.clientHeight;small=innerWidth<1100;
+ base=Math.max(sw/W,sh/H);world.style.width=W*base+'px';
 }
-$('.h-street').setAttribute('d',[104,208,312,416,520,624,728,832,936].map(x=>`M${x} 0V600`).join('')+[92,184,276,368,460,552].map(y=>`M0 ${y}H1000`).join(''));
-const spots=$('.h-spots');
-[...froms,...tos].forEach(btn=>{
- const shop=!!btn.dataset.to,g=make('g',{class:'h-spot'+(shop?' shop':''),transform:`translate(${btn.dataset.x} ${btn.dataset.y})`},spots);
- if(shop)make('circle',{class:'halo',r:18},g);
- make('circle',{r:shop?18:11},g);
- make('text',{y:shop?-78:44},g).textContent=shop?'Jarea '+btn.textContent:btn.textContent;
- g.addEventListener('click',()=>btn.click());
- btn.spot=g;
+let ax=.5,ay=.5;
+function frameCamera(k){
+ cam.x+=(aim.x-cam.x)*k;cam.y+=(aim.y-cam.y)*k;cam.z+=(aim.z-cam.z)*k*.8;ax+=(aim.ax-ax)*k;ay+=(aim.ay-ay)*k;
+ const s=base*cam.z,x=Math.min(0,Math.max(sw-W*s,ax*sw-(cam.x+PAD)*s)),y=Math.min(0,Math.max(sh-H*s,ay*sh-cam.y*s));
+ world.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${cam.z.toFixed(4)})`;
+}
+
+/* ---------- kendaraan ---------- */
+const put=(el,x,y,ox,oy)=>{el.style.transform=`translate(${(x+PAD)*base}px,${y*base}px) translate(${-ox*100}%,${-oy*100}%)`};
+let faceX=1,away=false;
+function drawVespa(route,s){
+ const [x,y]=route.at(s),[dx,dy]=route.dir(s);
+ if(Math.abs(dx)>.12)faceX=dx<0?-1:1;
+ if(Math.abs(dy)>.1)away=dy<0;
+ vespa.classList.toggle('away',away);flip.style.transform=`scaleX(${faceX})`;
+ vespa.style.setProperty('--head',Math.atan2(dy,dx)+'rad');
+ /* di belakang kedai bila posisinya lebih jauh dari bangunan */
+ const behind=(Math.abs(x-1040)<175&&y<745&&y>520)||(Math.abs(x-1140)<130&&y<258);
+ vespa.style.zIndex=behind?2:4;
+ put(vespa,x,y,faceX<0?(away?.43:.47):(away?.57:.53),away?.86:.88);
+ return [x,y,dx,dy];
+}
+let puffAt=0,puffN=0;
+function puff(x,y,now){
+ if(now-puffAt<130)return;puffAt=now;
+ const el=dust[puffN++%dust.length],px=(x+PAD)*base,py=(y-3)*base;
+ el.animate([{opacity:.85,transform:`translate(${px}px,${py}px) scale(.4)`},{opacity:0,transform:`translate(${px+(Math.random()*16-8)*base}px,${py-(6+Math.random()*9)*base}px) scale(1.7)`}],{duration:620,easing:'ease-out'});
+}
+const angkotRoute=tracer(ANGKOT);let angkotAt=angkotRoute.length*.3,angkotStop=0;
+function drawAngkot(dt,now){
+ if(now>angkotStop)angkotAt+=dt*34;
+ if(angkotAt>angkotRoute.length+260)angkotAt=0;
+ const s=Math.min(angkotAt,angkotRoute.length),p=angkotRoute.at(s),[dx,dy]=angkotRoute.dir(s);
+ put(angkot,p[0],p[1],.5,.84);
+ angkotImg.style.transform=`scaleX(${dx<0?-1:1})`;
+ angkot.style.opacity=Math.min(clamp(s/60),clamp((angkotRoute.length-s)/50));
+ angkot.style.pointerEvents=s>60&&s<angkotRoute.length-40?'':'none';
+}
+
+/* ---------- balon ucapan ---------- */
+let sayTimer=0;
+function talk(text,x,y,kind=''){
+ clearTimeout(sayTimer);say.hidden=true;say.textContent=text;say.className='c-say '+kind;
+ say.style.left=(x+PAD)/W*100+'%';say.style.top=y/H*100+'%';void say.offsetWidth;say.hidden=false;
+ sayTimer=setTimeout(()=>{say.hidden=true},2600);
+}
+let baristaTimer=0;
+function greet(key,ms=2600){
+ const [x,y]=SHOPS[key].door;clearTimeout(baristaTimer);barista.classList.remove('is-up');
+ barista.style.left=(x+PAD)/W*100+'%';barista.style.top=y/H*100+'%';void barista.offsetWidth;barista.classList.add('is-up');
+ baristaTimer=setTimeout(()=>barista.classList.remove('is-up'),ms);
+}
+const replay=(el,name)=>{el.classList.remove(name);void el.getBoundingClientRect();el.classList.add(name)};
+
+/* ---------- perjalanan ---------- */
+function setState(next){
+ state=next;city.dataset.state=next;
+ gas.setAttribute('aria-disabled',String(next==='ride'));
+ gas.querySelector('span').textContent={idle:'Gas, berangkat!',ride:'Lagi otw...',done:'Udah sampai!'}[next];
+}
+function drawLine(route,shown){lines.forEach(l=>{l.setAttribute('d',route.d);l.style.strokeDasharray=`${route.length*shown} ${route.length+20}`;l.style.opacity=shown>0?1:0})}
+function ready(){
+ trip=null;setState('idle');
+ const route=routeOf(from,to);drawLine(route,0);
+ vespa.classList.remove('moving','idle');drawVespa(route,0);replay(vespa,'hop');
+ setTimeout(()=>{if(state==='idle'){vespa.classList.remove('hop');vespa.classList.add('idle')}},650);
+ rest();
+}
+function sync(){
+ froms.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.from===from)));
+ tos.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.to===to)));
+ signs.forEach(b=>b.classList.toggle('is-on',b.dataset.sign===from));
+ shops.forEach(b=>b.classList.toggle('is-on',b.dataset.shop===to));
+ $$('[data-card]').forEach(c=>c.classList.toggle('is-on',c.dataset.card===to));
+ /* tautan asli selalu tersedia, tanpa menunggu animasi. Lokasiku: Google Maps memakai lokasi pengguna sendiri */
+ const start=froms.find(b=>b.dataset.from===from).dataset.origin,maps=$('.c-maps').dataset.base+(start?'&origin='+encodeURIComponent(start):'');
+ $('.c-maps').href=maps;
+ quick.href=to==='logam'?maps:quick.dataset.wa;quick.textContent=to==='logam'?'Langsung buka Google Maps ↗':'Langsung tanya titik ke admin ↗';
+}
+function choose(f,t){from=f;to=t;sync();ready();status.textContent=`${NAMES[from]} ke ${NAMES[to]}`}
+function depart(){
+ if(state==='ride')return;
+ const route=routeOf(from,to);
+ say.hidden=true;setState('ride');status.textContent=`Berangkat dari ${NAMES[from]} ke ${NAMES[to]}`;
+ vespa.classList.remove('idle','hop');
+ trip={route,clock:0,ride:Math.min(6,Math.max(3,route.length/215)),to};
+ if(!motion){arrive();return}
+ if(small)stage.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function arrive(){
+ const {route}=trip;trip=null;
+ drawLine(route,1);const p=drawVespa(route,route.length);vespa.classList.remove('moving');vespa.style.zIndex=4;
+ const shop=shops.find(b=>b.dataset.shop===to),s=SHOPS[to];
+ replay(shop,'bounce');spark.style.left=(s.spark[0]+PAD)/W*100+'%';spark.style.top=s.spark[1]/H*100+'%';replay(spark,'go');
+ greet(to,4200);talk('Sampai juga!',p[0]+92,p[1]-46);
+ gas.querySelector('span').textContent='Udah sampai!';
+ status.textContent=`Sampai di ${NAMES[to]}`;
+ small?look(s.x+30,s.y+30,1.15,.5,.5):look(s.x+20,s.y+34,1.45,.64,.5);
+ const mine=to+from;setTimeout(()=>{if(state==='ride'&&!trip&&mine===to+from)setState('done')},motion?800:0);
+}
+function ride(dt,now){
+ const t=trip;t.clock+=dt;
+ const {route}=t,line=clamp((t.clock-.25)/.75);drawLine(route,ease(line));
+ const u=clamp((t.clock-.8)/t.ride);
+ /* berangkat dan berhenti pelan, stabil di tengah */
+ const a=.16,v=1/(1-a),pos=u<a?v*u*u/(2*a):u>1-a?1-v*(1-u)*(1-u)/(2*a):v*(u-a/2);
+ const s=pos*route.length,p=drawVespa(route,s);
+ vespa.classList.toggle('moving',u>0&&u<1);
+ if(u>.02&&u<.97)puff(p[0]-p[2]*20,p[1]-p[3]*14,now);
+ small?look(p[0]+p[2]*40,p[1]-26,1.25,.5,.52):look(p[0]+p[2]*70,p[1]-24,1.5,.62,.54);
+ if(u>=1)arrive();
+}
+
+/* ---------- putaran gambar: berhenti saat section di luar layar ---------- */
+function tick(now){
+ if(!live)return;
+ const dt=Math.min(.2,(now-last)/1000);last=now;
+ if(trip)ride(dt,now);
+ if(motion)drawAngkot(dt,now);
+ frameCamera(motion?1-Math.exp(-dt*3.4):1);
+ requestAnimationFrame(tick);
+}
+function still(){measure();rest();const r=routeOf(from,to);drawVespa(r,state==='done'?r.length:0);if(!motion)drawAngkot(0,0);frameCamera(1)}
+new IntersectionObserver(([e])=>{
+ const was=live;live=e.isIntersecting;city.classList.toggle('is-live',live);
+ if(live&&!was){last=performance.now();requestAnimationFrame(tick)}
+}).observe(city);
+new ResizeObserver(still).observe(stage);
+
+/* ---------- pilihan: tiket dan benda di peta selalu sama ---------- */
+froms.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.from,to)));
+tos.forEach(b=>b.addEventListener('click',()=>choose(from,b.dataset.to)));
+signs.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.sign,to)));
+shops.forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.shop;if(key!==to||state==='done')choose(from,key);replay(b,'bounce');greet(key)}));
+gas.addEventListener('click',depart);
+$('.c-skip').addEventListener('click',()=>{if(trip)arrive()});
+$$('.c-again').forEach(b=>b.addEventListener('click',()=>{
+ const f=['me','alun','dago'],next=f[(f.indexOf(from)+1)%3];choose(next,to==='logam'?'talaga':'logam');gas.focus({preventScroll:true});
+}));
+
+/* ---------- kejutan ---------- */
+vespa.addEventListener('click',()=>{if(trip)return;replay(vespa,'tin');const m=vespa.getBoundingClientRect(),w=world.getBoundingClientRect(),k=base*cam.z;talk('Tin tin!',(m.left+m.width/2-w.left)/k-PAD,(m.top-w.top)/k,'tin');setTimeout(()=>vespa.classList.remove('tin'),520)});
+angkot.addEventListener('click',()=>{angkotStop=performance.now()+2200;const m=angkot.getBoundingClientRect(),w=world.getBoundingClientRect(),k=base*cam.z;talk('Kiri, Mang!',(m.left+m.width/2-w.left)/k-PAD,(m.top-w.top)/k)});
+let catTimer=0;
+cat.addEventListener('click',()=>{clearTimeout(catTimer);replay(cat,'awake');talk('Meow!',1185,722);catTimer=setTimeout(()=>cat.classList.remove('awake'),2600)});
+$$('.c-spot').forEach(b=>b.addEventListener('click',()=>{const m=b.getBoundingClientRect(),w=world.getBoundingClientRect(),k=base*cam.z;talk(b.dataset.say,(m.left+m.width/2-w.left)/k-PAD,Math.max(96,(m.top+m.height*.3-w.top)/k))}));
+
+/* ---------- siang dan malam ---------- */
+const sun=$('.c-sun');let loaded=false;
+function loadNight(){if(loaded)return;loaded=true;$$('.c-city .night').forEach(i=>{i.src=small&&i.dataset.small||i.dataset.src})}
+sun.addEventListener('pointerenter',loadNight);sun.addEventListener('focus',loadNight);
+sun.addEventListener('click',()=>{
+ loadNight();const night=!city.classList.contains('is-night'),map=$('.c-map.night');
+ const flipIt=()=>{city.classList.toggle('is-night',night);sun.setAttribute('aria-pressed',String(night));sun.querySelector('span').textContent=night?'balik ke siang':'ubah ke malam'};
+ night&&!map.complete?map.addEventListener('load',flipIt,{once:true}):flipIt();
 });
-let from=froms[0],to=tos[0],drive=0,facing=-1;
-function path(){
- const x1=+from.dataset.x,y1=+from.dataset.y,x2=+to.dataset.x,y2=+to.dataset.y;
- const mx=Math.round((x1+x2)/2),sx=Math.sign(x2-x1)||1,sy=Math.sign(y2-y1)||1,r=Math.min(30,Math.abs(x2-x1)/4,Math.abs(y2-y1)/2);
- return `M${x1} ${y1}H${mx-sx*r}Q${mx} ${y1} ${mx} ${y1+sy*r}V${y2-sy*r}Q${mx} ${y2} ${mx+sx*r} ${y2}H${x2}`;
-}
-function place(t){
- const len=route.getTotalLength(),at=len*t,p=route.getPointAtLength(at),ahead=route.getPointAtLength(Math.min(len,at+4));
- if(Math.abs(ahead.x-p.x)>.5)facing=ahead.x>p.x?1:-1;
- bike.setAttribute('transform',`translate(${p.x} ${p.y})`);
- bikeImg.setAttribute('transform',`scale(${-facing} 1)`);
- route.style.strokeDasharray=`${at} ${len+1}`;
- /* kamera mendekat mengikuti motor, lalu kembali melebar */
- const zoom=1-.3*Math.sin(Math.PI*t),w=1000*zoom,h=600*zoom;
- svg.setAttribute('viewBox',`${Math.min(1000-w,Math.max(0,p.x-w/2))} ${Math.min(600-h,Math.max(0,p.y-h/2))} ${w} ${h}`);
-}
-function go(){
- cancelAnimationFrame(drive);
- const d=path();route.setAttribute('d',d);bed.setAttribute('d',d);
- [...froms,...tos].forEach(b=>b.spot.classList.toggle('is-on',b===from||b===to));
- $$('.h-ticket>div').forEach(el=>el.classList.toggle('is-on',el.dataset.branch===to.dataset.to));
- const maps=$('.h-maps'),base=maps.href.split('&origin=')[0];
- maps.href=base+(from.dataset.origin?'&origin='+encodeURIComponent(from.dataset.origin):'');
- if(!motion){place(1);return}
- const start=performance.now(),total=2200;
- const step=now=>{const t=clamp((now-start)/total);place(ease(t));if(t<1)drive=requestAnimationFrame(step)};
- place(0);drive=requestAnimationFrame(step);
-}
-function select(list,btn){list.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))}
-froms.forEach(b=>b.addEventListener('click',()=>{from=b;select(froms,b);go()}));
-tos.forEach(b=>b.addEventListener('click',()=>{to=b;select(tos,b);go()}));
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){go();o.disconnect()}},{threshold:.45}).observe($('.h-board'));
-{const d=path();route.setAttribute('d',d);bed.setAttribute('d',d);place(0)}
+
+/* kota tampil utuh setelah gambarnya siap */
+{const map=$('.c-map.day'),show=()=>city.classList.add('is-ready');map.complete&&map.naturalWidth?show():(map.addEventListener('load',show,{once:true}),map.addEventListener('error',show,{once:true}))}
+measure();sync();ready();still();
+})();
 if(!motion)return;
 
 
@@ -170,7 +321,7 @@ panels.forEach((el,i)=>el.addEventListener('focusin',()=>{
 }));
 
 /* Scroll: satu handler untuk semua transisi */
-const order=$('.h-order'),wedding=$('.h-wedding'),envelope=$('.h-envelope'),party=$('.h-party'),visit=$('.h-visit');
+const order=$('.h-order'),visit=$('.h-visit');
 const header=$('header.topbar');
 const pinned=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
 const entering=(el,span=.8)=>clamp((innerHeight-el.getBoundingClientRect().top)/(innerHeight*span));
@@ -189,10 +340,6 @@ function update(){
  placeObjects();
 
  order.style.setProperty('--e',ease(entering(order,.7)));
- wedding.style.setProperty('--e',ease(entering(wedding,.85)));
- const open=ease(clamp((innerHeight*.95-envelope.getBoundingClientRect().top)/(innerHeight*.5)));
- envelope.style.setProperty('--open',open);envelope.classList.toggle('is-open',open>.5);
- party.style.setProperty('--open',open);party.classList.toggle('is-cheers',open>.97);
 
  spread();
  visit.style.setProperty('--e',ease(entering(visit,.75)));
@@ -202,17 +349,6 @@ addEventListener('scroll',request,{passive:true});
 addEventListener('resize',update,{passive:true});
 document.fonts?.ready.then(update);
 update();
-
-/* Kartu produk dan undangan miring mengikuti kursor */
-if(matchMedia('(pointer:fine)').matches){
- const tilt=(el,area,xName,yName,power)=>{
-  area.addEventListener('pointermove',e=>{const r=area.getBoundingClientRect();
-   el.style.setProperty(xName,((e.clientX-r.left)/r.width-.5)*power+'deg');
-   el.style.setProperty(yName,(.5-(e.clientY-r.top)/r.height)*power+'deg')});
-  area.addEventListener('pointerleave',()=>{el.style.removeProperty(xName);el.style.removeProperty(yName)});
- };
- tilt(envelope,wedding,'--tx','--ty',16);
-}
 
 /* Satu hari di Jarea: jam, matahari, dan adegan digerakkan oleh scroll */
 function day(){
@@ -245,7 +381,7 @@ day();
 
 /* Judul section terisi seperti dituang saat masuk layar */
 const pourIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-poured');pourIO.unobserve(e.target)}}),{threshold:.6});
-$$('.h-order h2,.h-wedding h2,.h-visit h2,.h-journal h2').forEach(el=>{el.style.setProperty('--pour',getComputedStyle(el).color);el.classList.add('pour');pourIO.observe(el)});
+$$('.h-order h2').forEach(el=>{el.style.setProperty('--pour',getComputedStyle(el).color);el.classList.add('pour');pourIO.observe(el)});
 
 /* Ayunan mengikuti kecepatan scroll, lalu mereda */
 let before=scrollY,sway=0,swaying=false;
@@ -257,3 +393,6 @@ const settle=()=>{
 };
 addEventListener('scroll',()=>{if(!swaying){swaying=true;requestAnimationFrame(settle)}},{passive:true});
 })();
+
+/* Datang dari halaman lain lewat /#jarea-city: tunggu tinggi halaman final, lalu langsung ke sana */
+if(location.hash==='#jarea-city')addEventListener('load',()=>setTimeout(()=>document.getElementById('jarea-city').scrollIntoView({behavior:'instant'}),60));

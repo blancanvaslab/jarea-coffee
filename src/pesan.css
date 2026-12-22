@@ -1,0 +1,105 @@
+
+/* ===== Pesan minuman: "Kopi jalan, kamu santai." ===== */
+.pm{--merah:var(--red);--kopi:#45251C;--krem:#FFF2DB;--sisi:clamp(24px,5.4vw,120px);--kurir:clamp(74px,8.4vw,136px);--halus:cubic-bezier(.22,1,.36,1);position:relative;margin-top:-78px;overflow:clip;background:var(--krem);color:var(--kopi)}
+/* cahaya jendela studio: dua berkas miring yang nyaris tak terlihat */
+.pm:before{content:'';position:absolute;inset:0 0 0 30%;background:linear-gradient(33deg,#0000 30%,#C98B5214 38%,#C98B5214 45%,#0000 54%,#0000 60%,#C98B520F 67%,#C98B520F 74%,#0000 82%);-webkit-mask:linear-gradient(90deg,#0000,#000 45%,#000);mask:linear-gradient(90deg,#0000,#000 45%,#000);pointer-events:none}
+.pm-alat{position:absolute}
+.pm-isi{position:relative;display:grid;grid-template-columns:minmax(0,53fr) minmax(0,47fr);grid-template-rows:auto 1fr;padding:clamp(104px,14.5svh,158px) var(--sisi) 0;max-width:1920px;margin:auto}
+.pm-kata{grid-area:1/1;position:relative;z-index:3}
+.pm h1{margin:0;font:400 clamp(52px,min(7.55vw,14.2svh),146px)/1.02 'Momo Trust Display',sans-serif;letter-spacing:-.045em;color:var(--merah);white-space:nowrap}
+.pm-kata p{margin:clamp(12px,2.2svh,24px) 0 0;font-size:clamp(16px,1.32vw,22px);line-height:1.45}
+.pm-pesan{grid-area:2/1;position:relative;z-index:3;width:min(100%,680px)}
+
+/* kedai */
+.pm-kedai{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,30px);margin:clamp(20px,3.4svh,40px) 0 clamp(20px,3.2svh,36px)}
+.pm-kedai button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:clamp(12px,1.8svh,20px) 6px clamp(18px,2.5svh,26px);border:0;background:none;color:var(--kopi);cursor:pointer;touch-action:manipulation}
+.pm-kedai img{display:block;width:auto;height:clamp(118px,min(12.4vw,20svh),204px);max-width:78%;object-fit:contain;transform-origin:50% 100%}
+.pm-kedai b{font:400 clamp(18px,1.62vw,27px)/1.25 'Momo Trust Display',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.pm-kedai button:focus-visible{outline:3px solid var(--kopi);outline-offset:6px;border-radius:28px}
+@media(hover:hover){.pm-kedai img{transition:translate .45s var(--halus)}.pm-kedai button[aria-pressed=false]:hover img{translate:0 -4px}}
+.pm-lingkar{position:absolute;left:0;top:-5%;width:100%;height:113%;overflow:visible;pointer-events:none}
+.pm-lingkar path{fill:none;stroke:var(--merah);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pm-kedai button[aria-pressed=false] .pm-lingkar{opacity:0}
+
+/* aplikasi */
+.pm-app{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.1vw,18px)}
+.pm-app a{display:grid;place-items:center;height:clamp(56px,7.4svh,68px);border-radius:99px;background:var(--kopi);color:var(--krem);font:400 clamp(17px,1.6vw,26px)/1 'Momo Trust Display',sans-serif;letter-spacing:-.02em;text-decoration:none;touch-action:manipulation;transition:translate .4s var(--halus),scale .4s var(--halus),background-color .3s}
+@media(hover:hover){.pm-app a:hover{translate:0 -3px;scale:1.02;background:#5B3226}}
+.pm-app a:active{translate:0 0;scale:.97;transition-duration:.12s}
+.pm-app a:focus-visible,.pm-seduh a:focus-visible{outline:3px solid var(--merah);outline-offset:4px}
+.pm-seduh a:focus-visible{outline-color:var(--krem);border-radius:4px}
+.pm-info{margin:14px 0 0;font-size:14px;line-height:1.5}
+.pm-suara{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+
+/* foto: semua lapisan diukur dalam persen kotak tas, jadi selalu pas di ukuran apa pun */
+.pm-foto{grid-area:1/2/3/3;position:relative;align-self:end;justify-self:center;width:min(74%,43svh,520px);aspect-ratio:984/1344;margin:0;translate:3% 0;container-type:inline-size}
+.pm-foto img{display:block;height:auto}
+.pm-bayang{position:absolute;left:-17.17%;top:62.57%;width:203.25%;max-width:none}
+.pm-tas{position:absolute;inset:0;transform-origin:50.9% 3%}
+.pm-tas>img:first-child{width:100%}
+.pm-tangan{position:absolute;left:31.81%;top:-100.89%;width:179.37%;max-width:none}
+.pm-struk{position:absolute;left:45.5%;top:34.4%;width:29.5%;rotate:-4deg;transform-origin:50% 4%}
+.pm-struk img{width:100%;filter:drop-shadow(.5cqw .9cqw .7cqw #4A2A1457)}
+.pm-foto .pm-jepit{position:absolute;left:55.9%;top:27.6%;width:8.6%;rotate:-4deg;filter:drop-shadow(.2cqw .4cqw .3cqw #4A2A1466)}
+.pm-tulis{position:absolute;inset:25% 6% 12%;display:grid;place-items:center;align-content:center;color:var(--merah);font:500 6.3cqw/1.12 'Playpen Sans',cursive;letter-spacing:-.03em}
+.pm-nama{grid-area:1/1;display:grid;justify-items:center;visibility:hidden}
+.pm-nama.is-on{visibility:visible}
+.pm-nama i{font-style:normal;padding:.12em .16em .3em;margin:-.12em 0 -.3em}
+.pm-nama i.menulis{-webkit-mask:linear-gradient(100deg,#000 46%,#0000 54%) 0 0/230% 100% no-repeat;mask:linear-gradient(100deg,#000 46%,#0000 54%) 0 0/230% 100% no-repeat}
+.pm-tulis svg{grid-area:2/1;width:62%;overflow:visible}
+.pm-tulis path,.pm-coret path,.pm-angin path{fill:none;stroke:var(--merah);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pm-coret{position:absolute;left:-9%;top:-13%;width:16%;overflow:visible}
+.pm-coret path{stroke-width:5}
+
+/* jalan: garis batas dua warna, dipakai juga sebagai lintasan kurir */
+.pm-jalan{position:relative;z-index:4;height:clamp(76px,10.4vw,170px);margin-top:clamp(6px,calc(var(--kurir)*.8 - 3.6vw),70px);pointer-events:none}
+.pm-jalan>svg{position:absolute;inset:0;width:100%;height:calc(100% + 1px)}
+.pm-alas{position:absolute;inset:0;background:var(--merah);pointer-events:auto}
+.pm-aspal{fill:var(--merah)}
+.pm-garis{fill:none}
+.pm-kurir{position:absolute;left:0;top:0;width:var(--kurir);aspect-ratio:1748/1573;transform-origin:22.03% 86.46%}
+.pm-kurir img{position:absolute;left:0;top:0;width:100%;height:auto}
+.pm-roda{position:absolute;width:24.26%;aspect-ratio:1;translate:-50% -50%;left:22.03%;top:86.46%}
+.pm-roda.depan{left:87.93%;top:86.65%}
+.pm-angin{position:absolute;right:104%;bottom:12%;width:34%;opacity:0;overflow:visible}
+/* tanpa skrip kurir tetap duduk di tanjakan */
+.pm:not(.siap) .pm-kurir{visibility:hidden}
+
+/* bawah jalan menyatu dengan penutup merah */
+.pm-seduh{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 28px;padding:clamp(20px,2.6vw,44px) var(--sisi) clamp(10px,2vw,30px);background:var(--merah);color:#FFF2DB;font:400 clamp(17px,1.62vw,25px)/1.4 'Momo Trust Display',sans-serif;letter-spacing:-.02em}
+.pm-seduh p{margin:0}
+.pm-seduh a{padding:8px 0;color:#FFEDAC;text-decoration:none;transition:translate .4s var(--halus),color .3s}
+@media(hover:hover){.pm-seduh a:hover{translate:5px 0;color:#FFFBEB}}
+.pesan{background:#FFF2DB}
+.pesan .outro{border-radius:0;margin-top:-1px}
+
+@media(max-width:1000px) and (min-width:761px){
+ .pm-foto{width:min(84%,40svh)}
+ .pm-isi{padding-top:128px}
+}
+/* HP: tas menyusup di samping kalimat pembuka, pilihan kedai langsung menyusul */
+@media(max-width:760px){
+ .pm{--sisi:6vw;--kurir:clamp(74px,22vw,95px);margin-top:-70px}
+ .pm:before{left:0}
+ .pm-isi{display:flex;flex-direction:column;padding-top:96px}
+ .pm h1{font-size:clamp(44px,14.2vw,84px);line-height:1.04}
+ .pm-kata p{max-width:11.2em;font-size:16px;line-height:1.38;margin-top:10px}
+ .pm-foto{align-self:center;width:clamp(42vw,25.5svh,47vw);margin:clamp(-4px,.6svh,10px) 0 0;translate:2% 0}
+ .pm-tangan{left:30.08%;top:-32.96%;width:137.3%}
+ .pm-struk{left:43%;width:33.5%;top:29.6%}
+ .pm-foto .pm-jepit{left:54.6%;top:21.8%;width:10%}
+ .pm-tulis{font-size:7.7cqw}
+ .pm-coret{left:-22%;top:4%;width:18%}
+ .pm-pesan{width:100%}
+ .pm-kedai{gap:8px;margin:14px 0 18px}
+ .pm-kedai img{height:clamp(96px,29vw,150px);max-width:86%}
+ .pm-kedai b{font-size:clamp(15.5px,4.35vw,22px)}
+ .pm-kedai button{padding-bottom:22px}
+ .pm-lingkar{left:-4%;width:108%}
+ .pm-app{gap:12px}
+ .pm-app a{height:58px;font-size:clamp(16px,4.7vw,21px)}
+ .pm-info{font-size:13.5px;margin-top:12px}
+ .pm-jalan{height:80px;margin-top:calc(var(--kurir)*.62)}
+ .pm-seduh{flex-direction:column;align-items:center;text-align:center;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.pm *{transition:none!important}}
