@@ -27,3 +27,13 @@ assert data['branches'][0]['delivery']!=data['branches'][1]['delivery']
 assert data['branches'][1]['destination'] is None
 assert all(p.get('marketplace') is None for p in data['products'])
 print(f'PASS: {len(files)} static pages; internal links, anchors, one H1, noindex, branch separation, unverified route guard.')
+# Semua produk memakai template detail yang sama, dengan nama, gambar, dan pesan miliknya sendiri
+from urllib.parse import unquote
+for p in data['products']:
+ h=(root/'shop'/p['slug']/'index.html').read_text()
+ assert '<article class="dp"' in h,(p['slug'],'template lama')
+ assert 'kemasan-'+p['slug']+'"' in h,(p['slug'],'nama transisi')
+ assert 'Saya tertarik dengan '+p['name'] in unquote(h),(p['slug'],'pesan admin')
+ foto=(p.get('detail') or {}).get('photo')
+ assert not foto or f'/img/{foto}.webp' in h,(p['slug'],'foto')
+print(f"PASS: {len(data['products'])} halaman produk memakai satu template detail.")

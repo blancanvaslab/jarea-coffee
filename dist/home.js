@@ -270,7 +270,7 @@ const cine=$('.h-cine'),set=$('.h-set'),canvas=$('.h-fx'),ctx=canvas.getContext(
 const grinder=$('.h-grinder'),stage=$('.h-cine-stage');
 const dripper=$('.h-dripper'),kettle=$('.h-kettle'),finalCup=$('.h-finalcup');
 const words=$$('.h-words span'),steps=$$('.h-steps li'),dots=$$('.h-dots i');
-const beanImgs=[2,3,5,7,9].map(n=>{const i=new Image();i.src=`/img/bean${n}.png?v=28593cb4`;return i});
+const beanImgs=[2,3,5,7,9].map(n=>{const i=new Image();i.src=`/img/bean${n}.png?v=ad960477`;return i});
 let cineP=0,sceneOn=0;
 function setScene(i){
  if(i===sceneOn)return;sceneOn=i;
