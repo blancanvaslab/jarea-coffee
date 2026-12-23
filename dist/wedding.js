@@ -6,8 +6,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,motion?ms:0));
 const W=JSON.parse($('#l-data').textContent);
 const rp=n=>'Rp'+n.toLocaleString('id-ID');
 const FONT={serif:'"Cormorant Garamond",serif',round:'"Momo Trust Display",sans-serif',hand:'"Playpen Sans",cursive',body:'"Nunito Sans",sans-serif'};
-const SRC={gelas:'/img/wc-gelas.webp?v=28593cb4',romantis:'/img/wc-stiker-romantis.webp?v=28593cb4',klasik:'/img/wc-stiker-klasik.webp?v=28593cb4',ceria:'/img/wc-stiker-ceria.webp?v=28593cb4',taman:'/img/wc-stiker-taman.webp?v=28593cb4'};
-const CARD={klasik:'/img/wu-klasik.webp?v=28593cb4',romantis:'/img/wu-romantis.webp?v=28593cb4',taman:'/img/wu-taman.webp?v=28593cb4',ceria:'/img/wu-ceria.webp?v=28593cb4'};
+const SRC={gelas:'/img/wc-gelas.webp?v=ad960477',romantis:'/img/wc-stiker-romantis.webp?v=ad960477',klasik:'/img/wc-stiker-klasik.webp?v=ad960477',ceria:'/img/wc-stiker-ceria.webp?v=ad960477',taman:'/img/wc-stiker-taman.webp?v=ad960477'};
+const CARD={klasik:'/img/wu-klasik.webp?v=ad960477',romantis:'/img/wu-romantis.webp?v=ad960477',taman:'/img/wu-taman.webp?v=ad960477',ceria:'/img/wu-ceria.webp?v=ad960477'};
 
 /* ---------- satu cerita untuk seluruh halaman, hanya hidup di tab ini ---------- */
 const us={satu:'',dua:'',tanggal:'',gaya:''},hooks=[];
@@ -44,7 +44,7 @@ function loadBook(){
 /* perangkat tanpa WebGL tetap melihat isi bukunya lewat gambar */
 function flatOpen(){
  const s=$('.wp-stage source'),i=$('.wp-poster');s.dataset.was=s.srcset;i.dataset.was=i.src;
- s.srcset='/img/wp-poster-buka-kecil.webp?v=28593cb4';i.src='/img/wp-poster-buka.webp?v=28593cb4';i.alt='Buku pop-up terbuka: taman pernikahan dengan pengantin, tamu, dan booth kopi Jarea';
+ s.srcset='/img/wp-poster-buka-kecil.webp?v=ad960477';i.src='/img/wp-poster-buka.webp?v=ad960477';i.alt='Buku pop-up terbuka: taman pernikahan dengan pengantin, tamu, dan booth kopi Jarea';
 }
 async function openBook(){
  if(wp.dataset.state!=='tutup')return;

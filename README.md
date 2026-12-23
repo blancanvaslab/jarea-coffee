@@ -131,15 +131,21 @@ Kotak tersusun dari `kotak-tutup`, `kotak-badan`, `kotak-depan`, `kotak-lipatan`
 
 ## Halaman detail produk
 
-Markup di `detail.py`, gaya di `src/detail.css`, interaksi di `src/detail.js`. Hanya produk yang punya `detail` di `content/site.json` yang memakainya (sekarang Arabika); produk lain tetap memakai template lama di `build.py`.
+Satu template untuk semua produk di `products` (`content/site.json`): markup di `detail.py`, gaya di `src/detail.css`, interaksi di `src/detail.js`. Tidak ada tata letak per slug.
 
-- `detail.photo` = nama foto di `src/img/`, tersedia sebagai `<nama>.webp` (1254 px) dan `<nama>-800.webp`. Untuk foto resmi, ganti kedua file itu dan ubah `official` jadi `true`; keterangan "Ilustrasi kemasan" berubah menjadi "Foto kemasan".
+Menambah produk: isi `slug`, `name`, `category`, `description` di `products`, lalu jalankan `python3 build.py`. Kolom opsional hanya tampil kalau diisi: `grams` atau `weight`, `price`, `taste`, `roast`, `process`, `grinds` (daftar), `marketplace`. Produk dengan `pack` dan `grams` masuk rak dan kotak Shop; yang lain tampil sebagai baris di bawah rak.
+
+- `detailTypes` = teks per `category`: `label`, `brew` (pilihan seduh, kosongkan kalau tidak relevan), `brewAsk`, `hint`, `ask` (kalimat tanya untuk admin), `question` dan `answer` (akordeon).
+- Gambar: `detail.scene` dan `detail.photo` kalau ada; kalau tidak, `kemasan-<pack>.webp` dipasang otomatis di `latar-polos.webp`; kalau itu pun tidak ada, latar yang sama tampil dengan keterangan "Foto kemasan menyusul".
+- `detail.alt`, `detail.intro`, dan `detail.title` (daftar baris judul) opsional.
+
+- `detail.photo` = foto utuh untuk tampilan besar (`src/img/<nama>.webp`). Untuk foto resmi, ganti juga gambar di `detail.scene` dan ubah `official` jadi `true`; keterangan "Ilustrasi kemasan" berubah menjadi "Foto kemasan".
 - Akordeon rasa memakai `taste` resmi. Selama kosong, yang tampil adalah ajakan bertanya; `sample.taste` tidak dipakai di sini.
 
 ### Transisi Shop ke detail
 
-`src/transisi.js` (dimuat di `<head>` Shop dan detail) memakai View Transitions antar dokumen. Gambar di katalog dan `.dp-kemasan` di detail diberi nama `kemasan` hanya saat berpindah, jadi browser menggerakkannya sebagai satu benda; waktunya diatur di bagian akhir `src/detail.css`. Transisi halaman lain tetap yang global di `src/shell.css`.
+`src/transisi.js` (dimuat di `<head>` Shop dan detail) memakai View Transitions antar dokumen. Gambar di katalog dan `.dp-kemasan` di detail diberi nama `kemasan-<slug>` (kelas `kemasan`) hanya saat berpindah, jadi browser menggerakkannya sebagai satu benda; waktunya diatur di bagian akhir `src/detail.css`. Transisi halaman lain tetap yang global di `src/shell.css`.
 
-- Foto detail dua lapis, diatur di `detail.scene`: `plate` = latar tanpa kemasan dengan lantai diperpanjang (1254 x 1520), `pouch` = kemasan transparan, `pos` = kiri, atas, lebar kemasan dalam persen lebar latar, `blur` = pratinjau kecil sebelum gambar termuat. Kalau foto diganti, keduanya dan `pos` ikut diganti. Sumbernya di `Assets/Shop/Products/`.
+- Foto detail dua lapis, diatur di `detail.scene`: `plate` = latar tanpa kemasan dengan lantai diperpanjang (1254 x 1520), `pouch` = kemasan transparan, `pos` = kiri, atas, lebar kemasan dalam persen lebar latar, `blur` = pratinjau kecil sebelum gambar termuat. Kalau foto diganti, keduanya dan `pos` ikut diganti. Sumbernya di `Assets/Shop/Products/`. `same` = `true` kalau bendanya sama dengan di katalog, sehingga tidak perlu sapuan pergantian desain.
 - "Kembali ke shop" mundur di riwayat bila halaman sebelumnya Shop; posisi scroll katalog disimpan di `sessionStorage`.
 - Tanpa dukungan View Transitions atau dengan reduced motion: navigasi biasa.

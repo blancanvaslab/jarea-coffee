@@ -16,7 +16,7 @@ header.topbar:focus-within{transform:none}
 .button{border-radius:99px}
 .button:not(.outline):not(.light){color:var(--white);border-color:var(--coffee);box-shadow:0 4px 0 var(--coffee)}
 .button:not(.outline):not(.light):hover{background:var(--coffee);color:var(--cream)}
-.product-art,.drink-art,.article-visual,.map-board,.order-panel{border-radius:24px}
+.drink-art,.article-visual,.map-board,.order-panel{border-radius:24px}
 
 .outro{background:var(--red);color:var(--cream);padding:90px 6% 0;text-align:center;border-radius:48px 48px 0 0;overflow:clip}
 .outro .outro-kicker{font-family:'Playpen Sans',cursive;font-weight:500;font-size:clamp(22px,2.6vw,32px);color:var(--yellow);margin-bottom:8px}
@@ -93,7 +93,7 @@ footer .sosial:focus-visible{outline-color:var(--yellow)}
 .button:not(.outline):not(.light){color:#FFEDAC}
 .button:not(.outline):not(.light):hover{color:#FFEDAC}
 .menu-teaser,.closing,.topline{color:#FFEDAC}
-.menu-teaser .eyebrow,.closing>p,.red .product-tag{color:#FFEDAC}
+.menu-teaser .eyebrow,.closing>p{color:#FFEDAC}
 .outro,.outro h2{color:#FFEDAC}
 /* Navbar "pulau": logo, menu yang mekar saat disorot, dan tombol pesan */
 header.topbar{max-width:1240px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:none}

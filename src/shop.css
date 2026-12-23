@@ -167,6 +167,9 @@
 @keyframes sk-angguk{35%{transform:translateY(-9px) rotate(-1.200deg)}}
 .sk-hijau{display:flex;align-items:center;gap:clamp(18px,2.600vw,36px);margin-top:clamp(64px,6vw,96px)}
 .sk-hijau img{width:clamp(110px,13vw,176px);height:auto}
+.sk-biji{flex:none;display:block}
+.sk-biji img{display:block;transition:translate .3s var(--halus)}
+.sk-hijau.dipilih .sk-biji img{translate:0 -4px}
 .sk-hijau>div{flex:1}
 .sk-hijau h3{margin:0;font:400 24px/1.15 'Momo Trust Display',sans-serif;letter-spacing:-.025em;text-transform:none}
 .sk-hijau p{margin:7px 0 0;max-width:56ch}
@@ -204,7 +207,7 @@
 @media(hover:hover) and (pointer:fine){
  .sk-utama:hover{translate:0 -2px;background:#FFEDAC}
  :is(.sk-bar,.sk-lembar) .sk-utama:hover,.sk-tambah:hover{background:#C92A27}
- .sk-produk:hover .sk-foto img{translate:0 -4px}
+ .sk-produk:hover .sk-foto img,.sk-hijau:has(.sk-biji:hover,h3 a:hover) .sk-biji img{translate:0 -4px}
  .sk-produk:hover .sk-foto:before{opacity:.72;scale:.96 1}
  .sk-opsi label:not(:has(:checked)):hover{background:#8e1f1b59}
  .sk-jumlah button:hover,.sk-baris button:hover,.sk-garis:hover{color:var(--red)}

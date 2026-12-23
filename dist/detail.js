@@ -10,6 +10,7 @@
  rasa.addEventListener('click',()=>rasa.setAttribute('aria-expanded',String(rasa.getAttribute('aria-expanded')!=='true')));
  /* klik di mana saja atau Escape menutup; fokus kembali ke foto */
  const zoom=q('.dp-zoom'),foto=q('.dp-foto');
+ if(!zoom)return;
  foto.addEventListener('click',()=>zoom.showModal());
  zoom.addEventListener('click',()=>zoom.close());
  zoom.addEventListener('close',()=>foto.focus({preventScroll:true}));

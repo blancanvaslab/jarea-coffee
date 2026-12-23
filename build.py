@@ -8,8 +8,6 @@ D=json.loads((ROOT/'content/site.json').read_text()); OUT=ROOT/'dist'; OUT.mkdir
 def esc(s): return html.escape(str(s),quote=True)
 def link(url,label,cls='button'): return f'<a class="{cls}" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
 def wa(message): return D['links']['whatsapp']+'?text='+quote(message)
-def art(label='ROASTED COFFEE',color='pink'):
- return f'<div class="product-art {color}" role="img" aria-label="Ilustrasi kemasan, bukan foto produk asli"><span class="product-tag">ILUSTRASI KEMASAN</span><div class="pouch"><span>jarea</span><div>{label}<small>JAVA PREANGER</small></div></div><span class="tiny-spark">✳</span></div>'
 KURIR=(ROOT/'src/kurir-nav.svg').read_text().replace('\n','')
 NAV=[('/','Beranda'),('/shop/','Shop'),('/menu/','Menu Kedai'),('/coffee-wedding/','Coffee Wedding'),('/artikel/','Artikel'),('/tentang/','Tentang & Lokasi')]
 VER=hashlib.md5(b''.join(f.read_bytes() for f in sorted((ROOT/'src').glob('*.[cj]s*')))).hexdigest()[:8]
@@ -27,10 +25,10 @@ def page(path,title,description,body):
  target=OUT/path.strip('/')/'index.html' if path!='/' else OUT/'index.html'; target.parent.mkdir(parents=True,exist_ok=True);target.write_text(s)
 def heading(eyebrow,title,text): return f'<div class="page-heading"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{text}</p></div>'
 def wedding(): return f'<section class="wedding section"><div class="wedding-art" role="img" aria-label="Ilustrasi Coffee Wedding, bukan dokumentasi acara"><div class="heart">♡</div><span>LOVE IS<br>BREWING.</span><div class="wedding-label">ILUSTRASI · YOU + ME + JAREA</div></div><div class="wedding-copy"><p class="eyebrow">JAREA COFFEE WEDDING</p><h2>Hari bahagia.<br>Kopinya juga<br><em>harus ada.</em></h2><p>Hadirkan Kopi Susu Nyalse di pernikahan kamu. Mulai dengan cerita tentang acara yang sedang kamu siapkan.</p><a class="button" href="/coffee-wedding/">Kenali Coffee Wedding →</a></div></section>'
-def bag(p): return f'<div class="h-bag" role="img" aria-label="Ilustrasi kemasan, bukan foto produk asli"><img src="/img/bag.png" alt="" loading="lazy"><b><em>jarea</em>{p["label"]}</b></div>'
+def bag(p): return f'<div class="h-bag" role="img" aria-label="Ilustrasi kemasan, bukan foto produk asli"><img src="/img/bag.png" alt="" loading="lazy"><b><em>jarea</em>{p.get("label") or p["name"].upper()}</b></div>'
 def panel(i,word,art,title,meta,href,cta): return f'<article class="h-panel" style="--i:{i}" data-i="{i}"><span class="h-giant" aria-hidden="true">{word}</span><div class="h-product">{art}</div><div class="h-info"><p>Dari Jarea, ke rumah kamu</p><h3>{title}</h3><span>{meta}</span><a href="{href}">{cta} →</a></div></article>'
 def bagcards():
- items=[(p["label"],bag(p),p["name"],f'{p["category"]} · {p["weight"] or "Tanya ketersediaan"} · ilustrasi kemasan',f'/shop/{p["slug"]}/','Lihat beans') for p in D['products']]
+ items=[(p.get("label") or p["name"].upper(),bag(p),p["name"],f'{p["category"]} · {p.get("weight") or "Tanya ketersediaan"} · ilustrasi kemasan',f'/shop/{p["slug"]}/','Lihat beans') for p in D['products']]
  items.append(('NYALSE','<img class="h-drink" src="/img/cup.png" alt="Ilustrasi cangkir kopi" loading="lazy">','Kopi Susu Nyalse','Di kedai','/menu/','Lihat menu'))
  return ''.join(panel(i,*x) for i,x in enumerate(items))
 home=(ROOT/'src/home.html').read_text().replace('{{BEANS}}',bagcards())
@@ -41,10 +39,7 @@ from shop import shop
 from detail import detail
 page('/shop/','Shop beans','Isi kotakmu dengan biji kopi Jarea, pilih gilingannya, lalu pesan lewat WhatsApp.',shop(D,wa))
 for p in D['products']:
- if p.get('detail'):
-  EXTRA['/shop/'+p['slug']+'/']=('inner','detail');page('/shop/'+p['slug']+'/',p['name'],p['description'],detail(p,wa));continue
- body='<section class="section"><a class="text-link" href="/shop/">← Kembali ke shop</a><div class="detail-grid">'+art(p['label'],p['color'])+'<div><p class="eyebrow">'+p['category']+'</p><h1>'+p['name']+'</h1><p>'+p['description']+'</p><dl><dt>Berat yang tercantum di katalog</dt><dd>'+(p['weight'] or 'Tanyakan pilihan kepada admin')+'</dd><dt>Harga</dt><dd>Cek harga di marketplace / admin</dd></dl><p>Informasi proses, profil sangrai, tasting notes, dan pilihan gilingan belum dikonfirmasi.</p>'+link(wa('Halo Jarea, saya ingin bertanya tentang '+p['name']+'.'),'Tanya produk ini ke admin')+'<p class="muted">Belum ada tautan checkout produk yang terverifikasi. Admin dapat membantu mengarahkan pembelian.</p></div></div><p class="notice">Galeri foto asli belum tersedia. Visual di atas merupakan ilustrasi kemasan, bukan foto produk.</p></section>'
- page('/shop/'+p['slug']+'/',p['name'],p['description'],body)
+ EXTRA['/shop/'+p['slug']+'/']=('inner','detail');page('/shop/'+p['slug']+'/',p['name'],p['description'],detail(p,wa,D))
 from menu import lengkap
 def menustage():
  m=[x for x in D['menu'] if x['group']=='kopi']
